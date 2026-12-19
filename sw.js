@@ -1,7 +1,7 @@
 // Edible Wild Plants service worker (v1.0.2).
 // Makes the guide work offline after a visit: the app itself, the fonts and every photo you have seen.
 // The app keeps its own copies of photo look-ups (localStorage), so API requests are never cached here.
-const SHELL_CACHE = 'ew-shell-1.1.0', IMG_CACHE = 'ew-img-v1', FONT_CACHE = 'ew-font-v1', MAX_IMG = 800;
+const SHELL_CACHE = 'ew-shell-1.2.0', IMG_CACHE = 'ew-img-v1', FONT_CACHE = 'ew-font-v1', MAX_IMG = 800;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const IMG_HOSTS = /(^|\.)upload\.wikimedia\.org$|(^|\.)inaturalist-open-data\.s3\.amazonaws\.com$|(^|\.)static\.inaturalist\.org$/;
 

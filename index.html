@@ -107,6 +107,9 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
 .ew-sec{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;margin:0 0 16px;box-shadow:var(--shadow)}
 .ew-sec>h2:first-child,.ew-sec>h3:first-child{margin-top:0}
 .ew-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.ew-inv-row{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:18px;align-items:start}
+.ew-inv-b h2{margin-top:0}
+@media (max-width:640px){.ew-inv-row{grid-template-columns:1fr}}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--border2);background:var(--card);cursor:pointer;font-weight:700;font-size:.95rem;text-decoration:none;color:var(--ink)}
 .btn:hover{border-color:var(--fern)}
 .btn-primary{background:var(--fern-dk);border-color:var(--fern-dk);color:#fff}
@@ -349,6 +352,7 @@ footer.ew-foot a{color:var(--ink2)}
   <button type="button" onclick="ewMore(false);nav('#/identify')"><span>🔎</span>What did I find?</button>
   <button type="button" onclick="ewMore(false);nav('#/finds')"><span>📓</span>My finds</button>
   <button type="button" onclick="ewMore(false);nav('#/quiz')"><span>🏅</span>Quiz levels</button>
+  <button type="button" onclick="ewMore(false);nav('#/invasives')"><span>🚩</span>Eat the invasives</button>
   <button type="button" onclick="ewMore(false);nav('#/safety')"><span>🛡️</span>Safety and ethics</button>
   <button type="button" onclick="ewMore(false);nav('#/sources')"><span>📚</span>Sources</button>
   <button type="button" onclick="ewMore(false);nav('#/help')"><span>❓</span>Help and FAQ</button>
@@ -356,7 +360,7 @@ footer.ew-foot a{color:var(--ink2)}
 </div></div>
 <script data-file="data/core.js">
 // One namespace for all data and settings. Data blocks below fill it.
-var EW = globalThis.EW = { version: '1.1.0', built: '2026-12-19' };
+var EW = globalThis.EW = { version: '1.2.0', built: '2026-12-18' };
 </script>
 <script data-file="data/sources.js">
 // Every fact in the species and danger data points to one or more of these. type: field-guide, extension, agency, recipe (cooking and preserving pages), poison.
@@ -513,6 +517,23 @@ EW.sources = [
   { id:'nchfp-bluejam', title:'Blueberry-Spice Jam with Pectin', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/make-jam-jelly/jams/blueberry-spice-jam-with-pectin/', type:'recipe' },
   { id:'ncsu-beech', title:'Fagus grandifolia', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/fagus-grandifolia', type:'extension' },
   { id:'umn-wildfruits', title:'Minnesota’s Wild and Edible Fruits (FS-1133-A)', publisher:'University of Minnesota Extension (Hertz and Brown)', url:'https://conservancy.umn.edu/server/api/core/bitstreams/ff9feee6-de42-45c2-92ff-88bc8730b34c/content', type:'extension' },
+  { id:'mdc-shaggymane', title:'Shaggy Mane', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/shaggy-mane', type:'field-guide' },
+  { id:'mdc-beardedtooth', title:'Bearded Tooth', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/bearded-tooth', type:'field-guide' },
+  { id:'mdc-blacktrumpet', title:'Black Trumpet', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/black-trumpet', type:'field-guide' },
+  { id:'mdc-dryadssaddle', title:'Dryad’s Saddle', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/dryads-saddle', type:'field-guide' },
+  { id:'mdc-mag-wildedibles', title:'Wild Edibles (Missouri Conservationist, March 2021)', publisher:'Missouri Department of Conservation', url:'https://mdc.mo.gov/magazines/conservationist/2021-03/wild-edibles', type:'agency' },
+  { id:'mdc-greenlepiota', title:'Green-Spored Lepiota', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/green-spored-lepiota', type:'field-guide' },
+  { id:'mdc-galerina', title:'Deadly Galerina', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/deadly-galerina', type:'field-guide' },
+  { id:'mdc-lbm', title:'Little Brown Mushrooms', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/little-brown-mushrooms', type:'field-guide' },
+  { id:'mdc-baneberry', title:'White Baneberry (Doll’s Eyes)', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/white-baneberry-dolls-eyes', type:'field-guide' },
+  { id:'nydec-hogweed', title:'Giant Hogweed', publisher:'New York State Department of Environmental Conservation', url:'https://dec.ny.gov/nature/animals-fish-plants/plants/harmful-plants/giant-hogweed', type:'agency' },
+  { id:'ill-parsnip', title:'Invasive Wild Parsnip', publisher:'University of Illinois Extension', url:'https://extension.illinois.edu/invasives/invasive-wild-parsnip', type:'extension' },
+  { id:'umn-parsnip', title:'Wild Parsnip', publisher:'University of Minnesota Extension', url:'https://extension.umn.edu/natural-resources/forestry-and-wildlife/invasive-species/wild-parsnip', type:'extension' },
+  { id:'ill-qal', title:'Watch Out for Queen Anne’s Lace Look-Alikes', publisher:'University of Illinois Extension', url:'https://extension.illinois.edu/blogs/know-how-know-more/2017-06-20-watch-out-queen-annes-lace-look-alikes', type:'extension' },
+  { id:'ncsu-taxus', title:'Taxus (Yew)', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/taxus/', type:'extension' },
+  { id:'ncsu-commonyew', title:'Common Yew (Taxus baccata)', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/taxus-baccata/common-name/common-yew/', type:'extension' },
+  { id:'ncsu-dulcamara', title:'Solanum dulcamara (Bittersweet Nightshade)', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/solanum-dulcamara/', type:'extension' },
+  { id:'umaine-dulcamara', title:'How do I get bittersweet nightshade out of my pasture and how harmful is it to animals?', publisher:'University of Maine Cooperative Extension', url:'https://extension.umaine.edu/gardening/2024/10/07/how-do-i-get-bittersweet-nightshade-out-of-my-pasture-and-how-harmful-is-it-to-animals/', type:'extension' },
   { id:'mdc-buckeye', title:'Ohio Buckeye', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/ohio-buckeye', type:'field-guide' },
   { id:'osu-buckeye', title:'Buckeyes are toxic', publisher:'Ohio State University School of Environment and Natural Resources', url:'https://senr.osu.edu/news/buckeyes-are-toxic-real-ducks-say-ohio-state-ag-experts-biggest-risk-may-be-football-field', type:'extension' },
   { id:'ncsu-yellowflag', title:'Iris pseudacorus', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/iris-pseudacorus/common-name/yellow-flag/', type:'extension' },
@@ -651,7 +672,7 @@ EW.species = [
   edible:[{part:'Flowers', months:[3,4,5,6], use:'Salads, jelly, or candied with egg white and sugar.'},
     {part:'Young leaves', months:[3,4,5,6], approx:true, use:'Added to salads.'}],
   noeat:[], prep:null, cautions:[],
-  look:[],
+  look:[{d:null, name:'Other violets', sci:'Viola species', risk:'unrated', tell:'Missouri alone has 17 violet species, some confusingly similar; the stemless blue and purple ones with unlobed leaves are the hardest to tell apart. The source does not list any as poisonous.', src:'mdc-violet'}],
   harvest:'Common, but other violets are rare in places (the sand violet is critically imperiled in Missouri). Be sure you have the common violet.',
   photo:{wiki:'Viola sororia', inat:'Viola sororia'}, sources:['mdc-violet','msu-intro']
 },
@@ -726,11 +747,11 @@ EW.species = [
   noeat:['Stems, leaves, roots, bark and twigs: poisonous','Raw berries, especially in quantity'],
   prep:'Cook the berries (or ferment them) before eating: cooking breaks down their toxins. Follow proven recipes.',
   cautions:['Eating the toxic parts causes vomiting and diarrhea.'],
-  look:[{d:'water-hemlock', name:'Water hemlock', sci:'Cicuta maculata', risk:'deadly', tell:'Water hemlock is not woody: it is a soft, herbaceous plant with a hollow, purple-streaked stem, alternate leaves and seeds instead of berries. Elderberry is a woody shrub with opposite leaves.', src:'ufl-elder-hemlock'},
+  look:[{d:'giant-hogweed', name:'Giant hogweed', sci:'Heracleum mantegazzianum', risk:'irritant', contact:true, tell:'Elderberry is a woody shrub 5 to 12 ft that forms thickets, with clusters 2 to 6 in wide and leaves of 5 to 11 toothed leaflets. Giant hogweed is not woody: 7 to 14 ft, with flower heads up to 2½ ft wide and hairy, purple-blotched stems 2 to 4 in thick. Do not touch it.', src:'nydec-hogweed'}, {d:'water-hemlock', name:'Water hemlock', sci:'Cicuta maculata', risk:'deadly', tell:'Water hemlock is not woody: it is a soft, herbaceous plant with a hollow, purple-streaked stem, alternate leaves and seeds instead of berries. Elderberry is a woody shrub with opposite leaves.', src:'ufl-elder-hemlock'},
     {d:'pokeweed', name:'Pokeweed', sci:'Phytolacca americana', risk:'toxic', tell:'Pokeweed has smooth reddish-purple stems, simple leaves with an unpleasant smell, and berries in long, drooping strings. Elderberry has compound leaves and flat-topped berry clusters.', src:'msu-elderberry'}],
   harvest:'Native and common. Take no more than a third of any patch.',
   cook:{steps:['Pick out any leaves and stems, and wash the berries well before cooking.','Never eat the berries or juice raw: heat them as the recipe says.','Do not can elderberry syrup: it is not acidic enough. Refrigerate it up to 2 weeks or freeze it 6 to 8 months.','For jelly, weigh the ingredients instead of using cups, use bottled lemon juice, and process half-pint jars 10 minutes, adjusted for altitude.'], src:['umaine-eldersyrup','psu-elderjelly'], links:['umaine-eldersyrup','psu-elderjelly']},
-  photo:{wiki:'Sambucus canadensis', inat:'Sambucus canadensis'}, sources:['mdc-elderberry','msu-elderberry','ufl-elder-hemlock','umaine-eldersyrup','psu-elderjelly']
+  photo:{wiki:'Sambucus canadensis', inat:'Sambucus canadensis'}, sources:['mdc-elderberry','msu-elderberry','ufl-elder-hemlock','umaine-eldersyrup','psu-elderjelly','nydec-hogweed']
 },
 {
   id:'wild-grapes', name:'Wild grapes', aka:['Riverbank grape','Summer grape','Frost grape','Muscadine'], sci:'Vitis species', family:'Vitaceae (grape family)',
@@ -916,7 +937,7 @@ EW.species = [
   features:['Bright white flowers with 5 strap-shaped, spaced-apart petals, March to May, often before the leaves','Oval, finely toothed leaves 2 to 5 in long','Smooth light gray bark when young','Round reddish-purple berries ⅓ to ½ in across on long stalks'],
   edible:[{part:'Ripe berries', months:[6,7], use:'Tasteless to sweet; for snacking and baking.'}],
   noeat:[], prep:null, cautions:[],
-  look:[],
+  look:[{d:null, name:'Low serviceberry', sci:'Amelanchier humilis', risk:'unrated', tell:'Grows in clumps, and its leaves have coarse teeth and blunt tips.', src:'mdc-serviceberry'}],
   harvest:'Native; birds love the berries, so take a share and leave the rest.',
   photo:{wiki:'Amelanchier arborea', inat:'Amelanchier arborea'}, sources:['mdc-serviceberry']
 },
@@ -1009,10 +1030,10 @@ EW.species = [
   noeat:['Anything you cannot tell from poison hemlock and water hemlock with complete certainty'],
   prep:null,
   cautions:['Its deadly look-alikes grow in the same places. If you are inexperienced, treat every wild carrot-family plant as potentially fatal.','It can irritate skin.'],
-  look:[{d:'poison-hemlock', name:'Poison hemlock', sci:'Conium maculatum', risk:'deadly', tell:'Poison hemlock has smooth, purple-spotted stems, often with a white waxy coating, fernlike leaves, all-white flowers and grows 6 ft or more.', src:'mdc-wildcarrot'},
+  look:[{d:'wild-parsnip', name:'Wild parsnip', sci:'Pastinaca sativa', risk:'irritant', contact:true, tell:'Wild parsnip has yellow flowers, not white, and blooms earlier in summer. Its sap on skin, followed by sunlight, causes burn-like blisters.', src:'ill-qal'}, {d:'giant-hogweed', name:'Giant hogweed', sci:'Heracleum mantegazzianum', risk:'irritant', contact:true, tell:'Giant hogweed is 7 to 14 ft tall with flower heads up to 2½ ft wide and thick stems blotched dark reddish purple; Queen Anne’s lace is 1 to 3 ft with flat clusters 2 to 4 in wide, usually with a deep purple center. Do not touch hogweed.', src:'nydec-hogweed'}, {d:'poison-hemlock', name:'Poison hemlock', sci:'Conium maculatum', risk:'deadly', tell:'Poison hemlock has smooth, purple-spotted stems, often with a white waxy coating, fernlike leaves, all-white flowers and grows 6 ft or more.', src:'mdc-wildcarrot'},
     {d:'water-hemlock', name:'Water hemlock', sci:'Cicuta maculata', risk:'deadly', tell:'Water hemlock has smooth stems streaked purple, large toothed leaflets, no purple center floret, and grows in wet places to 6 ft.', src:'mdc-wildcarrot'}],
   harvest:'Invasive in several states. Learn it in person from an expert before harvesting any part.',
-  photo:{wiki:'Daucus carota', inat:'Daucus carota'}, sources:['mdc-wildcarrot','mdc-poisonhemlock','ohio-seasonal']
+  photo:{wiki:'Daucus carota', inat:'Daucus carota'}, sources:['mdc-wildcarrot','mdc-poisonhemlock','ohio-seasonal','ill-qal','nydec-hogweed']
 },
 {
   id:'plantain', name:'Broadleaf plantain', aka:['Common plantain','Plantain'], sci:'Plantago major', family:'Plantaginaceae (plantain family)',
@@ -1036,9 +1057,9 @@ EW.species = [
   noeat:['Pits, leaves, twigs and bark: they contain cyanide-forming compounds','Fruit run through a blender with the pits in'],
   prep:'Remove the pits before crushing or blending the fruit.',
   cautions:['The sources disagree: the Missouri Department of Conservation lists the fruit as edible, while NC State Extension advises people not to eat it and warns that cyanide is released. NC State adds that a couple of accidentally swallowed whole pits will not poison you, but broken pits are more dangerous.','Ingestion of leaves or seeds is likely to cause death in livestock and pets.'],
-  look:[],
+  look:[{d:null, name:'Chokecherry', sci:'Prunus virginiana', risk:'unrated', tell:'Black cherry is a tree, usually 32 to 50 ft, with long, dense flower clusters 3 to 6 in long that open after the leaves; chokecherry is a shrub or small tree with short, dense clusters.', src:'mdc-plum'}],
   harvest:'Native and common; birds spread the seeds.',
-  photo:{wiki:'Prunus serotina', inat:'Prunus serotina'}, sources:['mdc-blackcherry','ncsu-blackcherry']
+  photo:{wiki:'Prunus serotina', inat:'Prunus serotina'}, sources:['mdc-blackcherry','ncsu-blackcherry','mdc-plum']
 },
 {
   id:'spicebush', name:'Spicebush', aka:['Northern spicebush','Wild allspice'], sci:'Lindera benzoin', family:'Lauraceae (laurel family)',
@@ -1915,6 +1936,60 @@ EW.species = [
   look:[{d:null, name:'Other sunflowers', sci:'Helianthus species', risk:'unrated', tell:'Several other sunflowers have yellow centers; check for the long, unwinged leaf stalks and dark disk.', src:'mdc-sunflower'}],
   harvest:'Missouri has 16 sunflower species.',
   photo:{wiki:'Helianthus annuus', inat:'Helianthus annuus'}, sources:['mdc-sunflower']
+},
+{
+  id:'shaggy-mane', name:'Shaggy mane', aka:[], sci:'Coprinus comatus', family:'Agaricaceae',
+  group:'mushrooms', kind:'mushroom', diff:'careful', status:'native', habitat:['disturbed','open'],
+  where:'In large numbers along roadsides, in lawns and on disturbed ground; also on wood chip piles, hard ground and even asphalt parking lots. It can come back to the same spot for a few years.',
+  size:'Cap 1 to 2½ in wide and 1½ to 6 in tall; stalk 1½ to 8 in long',
+  features:['Tall, cylindrical white cap that widens to a bell shape, shaggy with flat white scales that turn brownish','Narrow, very crowded gills, white at first, turning black and inky from the edge inward','Tall, straight white stalk, slightly bulbous at the base','With age the cap and gills turn inky and liquefy','Black spore print'],
+  edible:[{part:'Young, fresh mushrooms', months:[9,10], use:'A choice edible, but you have to move fast: it lasts about 24 hours from emerging to liquefying.'}],
+  noeat:['Mushrooms that have started to turn black and inky'], prep:'Cook it as soon as possible after picking, then refrigerate if storing: picked shaggy manes can dissolve into inky liquid within a few hours.',
+  cautions:['Be absolutely sure of the identification and eat only a small amount the first time.'],
+  look:[{d:'green-spored-lepiota', name:'Green-spored lepiota', sci:'Chlorophyllum molybdites', risk:'toxic', tell:'Its spore print is green and its cap opens out flat; shaggy mane has a tall, cylindrical cap that turns inky and black spores.', src:'mdc-shaggymane'}],
+  harvest:'Found statewide in Missouri.',
+  photo:{wiki:'Coprinus comatus', inat:'Coprinus comatus'}, sources:['mdc-shaggymane','mdc-greenlepiota']
+},
+{
+  id:'bearded-tooth', name:'Bearded tooth', aka:[], sci:'Hericium erinaceus', family:'Hericiaceae',
+  group:'mushrooms', kind:'mushroom', diff:'careful', status:'native', habitat:['woods'],
+  where:'Singly on trunks of living deciduous trees and on fallen trees and logs.',
+  size:'3 to 10 in wide and tall; spines ½ to 2 in long',
+  features:['A round, unbranched, whitish mass of long, hanging, toothlike spines','Spines ½ to 2 in long, hanging evenly from a central base, turning yellowish with age','No cap and no stalk','White spore print'],
+  edible:[{part:'Young, white mushrooms', months:[8,9,10,11], use:'A choice edible, tasty only when young and fresh; it turns sour and bitter as it matures.'}],
+  noeat:[], prep:'Cook it thoroughly.',
+  cautions:['Some people are allergic to certain fungi: be absolutely sure of the identification and eat only a small amount the first time.'],
+  look:[{d:null, name:'Comb tooth', sci:'Hericium coralloides', risk:'unrated', tell:'Has many branches covered with tufts of short spines and grows on decaying trees; bearded tooth is one round mass of long, hanging spines.', src:'mdc-beardedtooth'},
+        {d:null, name:'Hedgehog mushroom', sci:'Hydnum repandum', risk:'unrated', tell:'Also has spines, but it has a cap and a stalk and is orangish tan; bearded tooth has neither.', src:'mdc-beardedtooth'}],
+  harvest:'Found statewide in Missouri.',
+  photo:{wiki:'Hericium erinaceus', inat:'Hericium erinaceus'}, sources:['mdc-beardedtooth']
+},
+{
+  id:'black-trumpet', name:'Black trumpet', aka:['Horn of plenty','Black chanterelle','Trumpet of the dead'], sci:'Craterellus cornucopioides (C. fallax)', family:'Cantharellaceae',
+  group:'mushrooms', kind:'mushroom', diff:'careful', status:'native', habitat:['woods'],
+  where:'In groups of a few to many on rocky, mossy hillsides in deciduous woods. Hard to spot, since it blends into the forest floor; it often comes back to the same spot for years.',
+  size:'⅛ to 3½ in wide and 1 to 5½ in tall',
+  features:['Funnel- or trumpet-shaped and hollow, often with a wavy rim','No gills: the underside is smooth to slightly veined, brown to gray when young, turning salmon-colored when mature','Upper surface dark brown to black, dry, usually rough and scaly','Ocher-buff to ocher-orange spore print'],
+  edible:[{part:'Fresh or dried mushrooms', months:[6,7,8,9], use:'A choice edible and highly fragrant. The flavor gets stronger when dried, and dried trumpets can be ground into a seasoning. Good with eggs or as a garnish for squash soup.'}],
+  noeat:[], prep:null,
+  cautions:['MDC notes there are no look-alikes in Missouri; that does not replace a careful identification.','Be absolutely sure of the identification and eat only a small amount the first time.'],
+  look:[],
+  harvest:'Found statewide in Missouri.',
+  photo:{wiki:'Craterellus cornucopioides', inat:'Craterellus fallax'}, sources:['mdc-blacktrumpet']
+},
+{
+  id:'dryads-saddle', name:'Dryad’s saddle', aka:['Pheasant back'], sci:'Cerioporus squamosus (syn. Polyporus squamosus)', family:'Polyporaceae',
+  group:'mushrooms', kind:'mushroom', diff:'careful', status:'native', habitat:['woods'],
+  where:'Singly or in overlapping layers on living or dead deciduous wood: logs, stumps and trunks. It can come back to the same spot for years, often fruiting more than once a year.',
+  size:'Cap 2½ to 12 in wide; stalk ½ to 2 in long',
+  features:['Large, fleshy bracket, circular to fan-shaped, yellowish tan with dark, hairy scales (the feathery pattern gives it the name pheasant back)','Underside of large, angular, yellowish white pores, not gills','Short, tough, off-center stalk, blackish at the base','Smells like watermelon rind','White spore print'],
+  edible:[{part:'Young mushrooms, especially the tender edges', months:[5,6,7,8,9,10], use:'A good edible, especially when young. Slice the tender edges and cook them in butter.'}],
+  noeat:[], prep:'Cook all wild mushrooms.',
+  cautions:['Some people are allergic to certain fungi: be absolutely sure of the identification and eat only a small amount the first time.','MDC lists only other polypores as look-alikes, none of them known to be poisonous; that does not replace a careful identification.'],
+  look:[],
+  cook:{steps:['Trim off the tender edges and slice them.','Cook the slices in butter, then drain and pat them dry.','For a treat MDC suggests, coat them with a sugar syrup and refrigerate: the result tastes like watermelon candy.'], src:'mdc-dryadssaddle', links:['mdc-dryadssaddle']},
+  harvest:'Found statewide in Missouri, May to October.',
+  photo:{wiki:'Cerioporus squamosus', inat:'Cerioporus squamosus'}, sources:['mdc-dryadssaddle','mdc-mag-wildedibles']
 }
 ];
 </script>
@@ -2073,6 +2148,62 @@ EW.dangers = [
   harm:'Eating it causes salivation, vomiting, drooling, lethargy and diarrhea; the rhizomes hold the most toxin.',
   confusion:'Before they flower, its sword-shaped leaves can be mistaken for young cattail leaves. Do not dig cattail rhizomes from a patch you have not seen in flower.',
   mistaken:['cattail'], photo:{wiki:'Iris pseudacorus', inat:'Iris pseudacorus'}, sources:['ncsu-yellowflag','mdc-cattails']
+},
+{
+  id:'green-spored-lepiota', name:'Green-spored lepiota', sci:'Chlorophyllum molybdites', family:'Agaricaceae', kind:'mushroom', risk:'toxic', status:'native',
+  features:['Large white cap, round at first, then flat, with broad whitish, pinkish or cream patches in the center that break into small scales','Broad, close gills, white at first, turning gray-green or darker','A ring on the upper stalk like a napkin ring','Green spore print','Often grows in large arcs or circles (fairy rings)'],
+  where:'Lawns, pastures, fields and meadows, July to September. Cap 2 to 12 in wide.',
+  harm:'Poisonous. Not deadly, but causes violent vomiting and diarrhea, sometimes severe enough to need hospital care. Keep children and pets from eating it.',
+  confusion:'MDC says many people mistakenly eat it: the young button stage can look like a grocery store mushroom. Parasols have a tall, slender, scaly stalk; Agaricus mushrooms have brown spore prints; shaggy mane has a tall, cylindrical cap that turns inky and black spores. Its own spore print is green.',
+  mistaken:['shaggy-mane'], photo:{wiki:'Chlorophyllum molybdites', inat:'Chlorophyllum molybdites'}, sources:['mdc-greenlepiota']
+},
+{
+  id:'deadly-galerina', name:'Deadly galerina', sci:'Galerina marginata (G. autumnalis)', family:'Hymenogastraceae', kind:'mushroom', risk:'deadly', status:'native',
+  features:['Small brown mushroom: cap 1 to 2½ in, dark brown to tawny ochre, sticky and smooth','Yellowish gills that turn rusty','Thin stalk, off-white above and brownish black below, with a ring (which can disappear with age)','Rusty spore print','Scattered or clustered on logs; from buried wood it can seem to grow from soil'],
+  where:'On deciduous and coniferous logs, year-round, mostly September to November.',
+  harm:'Deadly. Symptoms can start 10 or more hours after eating, with vomiting, diarrhea and cramps. They may ease for a while before kidney or liver damage follows, and death is possible. MDC says galerinas contain the same toxin as amanitas and have caused a number of deaths.',
+  confusion:'One of the "little brown mushrooms" that even experts struggle to tell apart. Velvet foot has no ring and white spores; honey mushrooms have white spores. MDC’s advice is simply: don’t eat little brown mushrooms.',
+  mistaken:[], photo:{wiki:'Galerina marginata', inat:'Galerina marginata'}, sources:['mdc-galerina','mdc-lbm']
+},
+{
+  id:'wild-parsnip', name:'Wild parsnip', sci:'Pastinaca sativa', family:'Apiaceae (carrot family)', kind:'plant', risk:'irritant', status:'invasive',
+  features:['Yellow flowers in flat-topped, umbrella-shaped clusters 2 to 6 in wide','Stout, grooved, hollow stem 2 to 5 ft tall','Leaves divided into 5 to 15 broad, sharply toothed leaflets','A low rosette of leaves the first year; it flowers the second year'],
+  where:'Roadsides, old fields, pastures, prairies, oak savannas and fens. Blooms June to late summer.',
+  harm:'Its sap on the skin, followed by sunlight, causes burn-like blisters (phytophotodermatitis), likened to a severe sunburn. Standing next to it does no harm: the sap has to touch skin from a broken leaf or stem.',
+  confusion:'Closely related to Queen Anne’s lace (wild carrot), with similar umbrella-shaped flower clusters, but its flowers are yellow and it blooms earlier in summer. Illinois Extension names wild parsnip and poison hemlock as the two poisonous plants people confuse with wild carrot.',
+  mistaken:['wild-carrot'], photo:{wiki:'Pastinaca sativa', inat:'Pastinaca sativa'}, sources:['ill-parsnip','umn-parsnip','ill-qal']
+},
+{
+  id:'giant-hogweed', name:'Giant hogweed', sci:'Heracleum mantegazzianum', family:'Apiaceae (carrot family)', kind:'plant', risk:'irritant', status:'invasive',
+  features:['A huge plant, 7 to 14 ft or more','Hollow, ridged stems 2 to 4 in thick with dark reddish-purple blotches and coarse white hairs','Deeply cut compound leaves up to 5 ft wide','White, umbrella-shaped flower heads up to 2½ ft wide with 50 or more rays, late June to mid-July'],
+  where:'Along streams and rivers, fields, forests, yards and roadsides; it prefers sunny, moist soil. Brought from the Caucasus as an ornamental; spreading in New York and the Northeast.',
+  harm:'Do not touch it. Sap plus sunlight causes serious burns: painful blisters within 48 hours that leave dark scars lasting up to six years. If sap touches you, wash with soap and water at once, keep the skin out of sunlight for 48 hours and see a doctor. If sap gets in your eyes, rinse with water, wear sunglasses and get medical care.',
+  confusion:'NYSDEC lists its look-alikes: cow parsnip (5 to 8 ft, flat clusters up to 1 ft wide, green stems; it may also cause burns), wild parsnip (yellow flowers), Queen Anne’s lace (1 to 3 ft, small clusters), angelica, poison hemlock, common elderberry (a woody shrub) and pokeweed.',
+  mistaken:['wild-carrot','elderberry'], photo:{wiki:'Heracleum mantegazzianum', inat:'Heracleum mantegazzianum'}, sources:['nydec-hogweed']
+},
+{
+  id:'white-baneberry', name:'White baneberry (doll’s eyes)', sci:'Actaea pachypoda', family:'Ranunculaceae (buttercup family)', kind:'plant', risk:'toxic', status:'native',
+  features:['White berries, each with a purplish-black "eye", on thick dark red stalks, in open clusters','Leaves 3 times compound, with oblong, coarsely toothed leaflets','Tiny white flowers in a tight, rounded cluster on a long stem, May to June','A single-stemmed plant up to 30 in tall'],
+  where:'Deep, rich woods and ravines, usually on north-facing slopes and at the bases of bluffs; eastern half of Missouri.',
+  harm:'The berries are extremely toxic, and so is the rest of the plant. Do not plant it where young children play.',
+  confusion:'The white berries with a dark "eye" on red stalks are distinctive and look like the porcelain eyes of dolls. Birds eat them, but they are toxic to most mammals. Never eat a white berry you cannot identify.',
+  mistaken:[], photo:{wiki:'Actaea pachypoda', inat:'Actaea pachypoda'}, sources:['mdc-baneberry']
+},
+{
+  id:'yews', name:'Yews', sci:'Taxus species', family:'Taxaceae (yew family)', kind:'plant', risk:'deadly', status:'introduced',
+  features:['Evergreen shrubs or trees with short, flat, dark green needles in two flat rows','Female plants bear red, fleshy, cup-shaped arils that nearly surround a single seed','Common in foundation plantings and hedges'],
+  where:'Mostly planted around homes and buildings; some species are native to North America.',
+  harm:'Highly poisonous and can be fatal to people, pets and livestock. The bark, leaves and seeds are poisonous (taxine). The red flesh surrounds a poisonous seed, and the bright "berries" can tempt children.',
+  confusion:'NC State lists eastern hemlock (Tsuga canadensis), another conifer, as the plant yew is most often confused with. Do not make needle tea from any conifer you have not identified.',
+  mistaken:[], photo:{wiki:'Taxus baccata', inat:'Taxus'}, sources:['ncsu-taxus','ncsu-commonyew']
+},
+{
+  id:'bittersweet-nightshade', name:'Bittersweet nightshade', sci:'Solanum dulcamara', family:'Solanaceae (nightshade family)', kind:'plant', risk:'toxic', status:'introduced',
+  features:['A climbing vine or scrambling shrub with woody lower stems and no tendrils','Star-shaped purple flowers whose petals curve backward around a yellow column of stamens','Small green berries that ripen to shiny red','Dark green, oval leaves, often with lobes at the base; leaves and stems smell unpleasant when crushed'],
+  where:'Winding around trees and shrubs in wet areas and sprawling along fences and edges.',
+  harm:'All parts are toxic to people, pets and livestock; eating it can cause nausea, vomiting and diarrhea. A handbook cited by University of Maine Extension says symptoms are only likely after 10 or more unripe berries.',
+  confusion:'Its shiny red berries hang in clusters where berry pickers work. Learn its purple, swept-back flowers and lobed leaves, and never eat a red berry you cannot identify.',
+  mistaken:[], photo:{wiki:'Solanum dulcamara', inat:'Solanum dulcamara'}, sources:['ncsu-dulcamara','umaine-dulcamara']
 }
 ];
 </script>
@@ -2434,6 +2565,7 @@ function renderHome(m) {
   <section class="ew-sec ew-grid2" style="background:none;border:0;box-shadow:none;padding:0">
     <div class="ew-sec"><h3>📅 Seasonal calendar</h3><p>What to look for each month, part by part.</p><button class="btn" type="button" onclick="nav('#/calendar')">Open the calendar</button></div>
     <div class="ew-sec"><h3>📓 My finds</h3><p>Keep a private log of where and when you found each plant, with an identification checklist. Saved only in this browser.</p><button class="btn" type="button" onclick="nav('#/finds')">Open my finds</button></div>
+    <div class="ew-sec"><h3>🚩 Eat the invasives</h3><p>Invasive species crowd out native plants, so picking them helps. See which ones are in this guide and how to harvest them.</p><button class="btn" type="button" onclick="nav('#/invasives')">Open the list</button></div>
     <div class="ew-sec"><h3>🏅 Quiz levels</h3><p>Test yourself on edibles, look-alikes, seasons and the plants to know first. Earn medals and titles as you go.</p><button class="btn" type="button" onclick="nav('#/quiz')">Start the quiz</button></div>
   </section>
   ${ewFamily('h3')}
@@ -2605,9 +2737,9 @@ function renderSafety(m) {
     <li><b>Eat wild foods in moderation</b>, and only a small amount the first time you try one.</li></ol></section>
   <section class="ew-sec"><h2>Where not to forage</h2><ul class="ew-list"><li>Roadsides, power line rights-of-way and industrial areas, where plants take up pollutants.</li><li>Lawns, gardens and fields that may have been sprayed with pesticides or herbicides.</li><li>Polluted water: cattails and other wetland plants take up pesticides, lead and other toxins.</li></ul></section>
   <section class="ew-sec"><h2>Mushrooms</h2><ul class="ew-list"><li>Cut every mushroom in half lengthwise. True morels are completely hollow; puffballs are pure white with no cap, stem or gills inside.</li><li>Cook wild mushrooms thoroughly.</li><li>Eat a small amount the first time: some people react to certain fungi.</li><li>Treat all false morels as poisonous. Cooking does not reliably make them safe.</li><li>Have your first finds confirmed in person by an experienced forager or a local mushroom club.</li></ul></section>
-  <section class="ew-sec"><h2>The carrot family</h2><p>Poison hemlock and water hemlock are among the most poisonous plants in North America, and they look like edible relatives such as wild carrot. If you are new to plant identification, treat every wild carrot-family plant as potentially deadly.</p><p><a href="#/danger">See Know these first</a></p></section>
+  <section class="ew-sec"><h2>The carrot family</h2><p>Poison hemlock and water hemlock are among the most poisonous plants in North America, and they look like edible relatives such as wild carrot. If you are new to plant identification, treat every wild carrot-family plant as potentially deadly.</p><p>Two more carrot-family plants harm by touch: the sap of <a href="#/danger/wild-parsnip">wild parsnip</a> and <a href="#/danger/giant-hogweed">giant hogweed</a> causes burn-like blisters when the skin is then in sunlight. Wear gloves and long sleeves around any large carrot-family plant.</p><p><a href="#/danger">See Know these first</a></p></section>
   <section class="ew-sec"><h2>Permission and the law</h2><ul class="ew-list"><li>Get permission before foraging on private land.</li><li>Most public lands, such as parks and refuges, do not allow foraging or require a permit. Check the rules for each place.</li></ul></section>
-  <section class="ew-sec"><h2>Take care of the patch</h2><ul class="ew-list"><li>Take no more than one third of any plant population in one place.</li><li>Pack out everything you bring, and pick up trash you find.</li><li>Some species are slow to recover: ramps take 5 to 7 years to flower. Leave the bulb and one leaf when you harvest them.</li><li>Invasive species such as garlic mustard crowd out native plants; harvest them freely.</li></ul></section>
+  <section class="ew-sec"><h2>Take care of the patch</h2><ul class="ew-list"><li>Take no more than one third of any plant population in one place.</li><li>Pack out everything you bring, and pick up trash you find.</li><li>Some species are slow to recover: ramps take 5 to 7 years to flower. Leave the bulb and one leaf when you harvest them.</li><li>Invasive species such as garlic mustard crowd out native plants; harvest them freely. See <a href="#/invasives">Eat the invasives</a>.</li></ul></section>
   <section class="ew-sec"><h2>In an emergency</h2><p>If someone may have eaten a poisonous plant or mushroom, call <b>Poison Help at <a href="tel:18002221222">1-800-222-1222</a></b> (US), which connects you to your local poison center, or 911 if they are very ill. In Canada, call your provincial poison centre or 911. Bring or photograph the plant or mushroom.</p></section>
   <section class="ew-sec"><h2>Sources</h2><ul class="ew-src">${['msu-intro', 'mdc-morels', 'mdc-puffball', 'mdc-falsemorel', 'mdc-poisonhemlock', 'mdc-cattails', 'ncsu-ramps', 'psu-ramps', 'hrsa-poison'].map(srcLine).join('')}</ul></section></div>`;
 }
@@ -2654,6 +2786,17 @@ function renderHelp(m) {
   ${ewFamily('h2')}</div>`;
 }
 
+
+// ── Eat the invasives (v1.2.0): species the data marks invasive, with each one's harvest notes from its sources ──
+const DIFF_ORDER = { beginner: 0, careful: 1, expert: 2 };
+function renderInvasives(m) {
+  const list = EW.species.filter(p => p.status === 'invasive').sort((a, b) => DIFF_ORDER[a.diff] - DIFF_ORDER[b.diff] || a.name.localeCompare(b.name));
+  m.innerHTML = `<div class="view"><h1>🚩 Eat the invasives</h1><p class="ew-lead">These ${list.length} species are invasive: they crowd out native plants, so picking them helps. Be just as careful with the identification. Wild carrot is on this list, and it is rated Expert because deadly hemlocks look like it.</p>
+  ${RULE()}
+  <div class="ew-inv">${list.map(p => `<section class="ew-sec ew-inv-row">${card(p)}<div class="ew-inv-b"><h2 class="bt-sr">${esc(p.name)}</h2><p><b>Harvest notes:</b> ${esc(p.harvest)}</p>${p.edible.filter(e => e.months.length).length ? `<p class="ew-note">In season: ${p.edible.filter(e => e.months.length).map(e => esc(e.part.toLowerCase()) + ' (' + e.months.map(x => EW.MONTHS[x - 1]).join(', ') + ')').join('; ')}</p>` : ''}<p><a href="#/species/${p.id}">Identification, look-alikes and sources</a></p></div></section>`).join('')}</div>
+  <p class="ew-note">Invasive status comes from each species’ sources. Pull or cut invasives only where you have permission, and follow local rules for disposal.</p></div>`;
+  fillPhotos(m);
+}
 // ── Router ──
 function parseHash() {
   const h = (location.hash || '#/').replace(/^#\/?/, '').split('/');
@@ -2664,11 +2807,11 @@ function route() {
   const r = parseHash(), m = document.getElementById('main'); S.view = r.view; S.id = r.id;
   const go = { home: () => renderHome(m), species: () => r.id ? renderSp(m, r.id) : renderSpecies(m), danger: () => r.id ? renderDanger(m, r.id) : renderDangers(m),
     calendar: () => renderCalendar(m, Math.min(12, Math.max(0, parseInt(r.id, 10) || 0)), SEASON(r.id) ? r.id : null), safety: () => renderSafety(m), sources: () => renderSources(m), help: () => renderHelp(m),
-    finds: () => renderFinds(m, r.id, r.sub), identify: () => renderIdentify(m), quiz: () => renderQuiz(m) };
+    finds: () => renderFinds(m, r.id, r.sub), identify: () => renderIdentify(m), quiz: () => renderQuiz(m), invasives: () => renderInvasives(m) };
   (go[r.view] || go.home)();
   const tab = { home: 'home', species: 'species', danger: 'danger', calendar: 'calendar', safety: 'safety', finds: 'finds', identify: 'identify', quiz: 'quiz' }[r.view] || '';
   document.querySelectorAll('.ew-tab,#ew-bottom button').forEach(b => b.classList.toggle('on', b.dataset.v === tab));
-  const T = { species: r.id && SP(r.id) ? SP(r.id).name : 'Species', danger: r.id && DZ(r.id) ? DZ(r.id).name : 'Know these first', calendar: 'Calendar', safety: 'Safety and ethics', finds: 'My finds', sources: 'Sources', help: 'Help', identify: 'What did I find?', quiz: 'Quiz levels' }[r.view];
+  const T = { species: r.id && SP(r.id) ? SP(r.id).name : 'Species', danger: r.id && DZ(r.id) ? DZ(r.id).name : 'Know these first', calendar: 'Calendar', safety: 'Safety and ethics', finds: 'My finds', sources: 'Sources', help: 'Help', identify: 'What did I find?', quiz: 'Quiz levels', invasives: 'Eat the invasives' }[r.view];
   document.title = (T ? T + ' · ' : '') + 'Edible Wild Plants';
   fillPhotos(m); window.scrollTo(0, 0); S.rendered = true;
 }
@@ -3252,7 +3395,9 @@ const EW_LEVELS = [
     { q: 'Lily of the valley is rated...', a: 'Deadly', w: ['Irritant', 'Edible when cooked', 'Unrated'], why: 'It grows in the same woods as ramps.', link: 'lily-of-the-valley' },
     { q: 'You find nuts under a tree you did not plant. What does University of Illinois Extension say?', a: 'They are most likely horse chestnut or buckeye; have the tree identified', w: ['They are always chestnuts', 'Roast them to remove any toxin', 'Any nut in a spiny husk is safe'], why: 'Buckeye and horse chestnut nuts are toxic.', link: 'ohio-buckeye' },
     { q: 'A verpa’s cap is...', a: 'Free from the stem all the way down, like a thimble', w: ['Joined to the stem along its whole length', 'Filled with white flesh', 'Hidden under the soil'], why: 'Michigan DNR says to treat false morels, including verpas, as poisonous.', link: 'morels' },
-    { q: 'Which plants in this guide can make you sick by touch alone?', a: 'Poison ivy and poison sumac', w: ['Wild carrot and dandelion', 'Blueberry and huckleberry', 'Cattail and arrowhead'], why: 'Both are rated irritant.', link: 'poison-sumac' }
+    { q: 'Which plants in this guide can give you a rash just by touch?', a: 'Poison ivy and poison sumac', w: ['Wild carrot and dandelion', 'Blueberry and huckleberry', 'Cattail and arrowhead'], why: 'Both are rated irritant. Wild parsnip and giant hogweed also harm by touch, when sap on the skin meets sunlight.', link: 'poison-sumac' },
+    { q: 'How do you tell wild parsnip from Queen Anne’s lace?', a: 'Wild parsnip has yellow flowers and blooms earlier in summer', w: ['Wild parsnip has white flowers with a purple center', 'Wild parsnip has no leaves', 'They cannot be told apart'], why: 'Its sap on skin, followed by sunlight, causes burn-like blisters.', link: 'wild-parsnip' },
+    { q: 'What color is the spore print of the green-spored lepiota?', a: 'Green', w: ['Black', 'White', 'Brown'], why: 'Its young buttons can look like grocery store mushrooms; shaggy mane has black spores.', link: 'green-spored-lepiota' }
   ] }
 ];
 let ewQuiz = null;
