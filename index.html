@@ -360,7 +360,7 @@ footer.ew-foot a{color:var(--ink2)}
 </div></div>
 <script data-file="data/core.js">
 // One namespace for all data and settings. Data blocks below fill it.
-var EW = globalThis.EW = { version: '1.2.0', built: '2026-12-18' };
+var EW = globalThis.EW = { version: '1.3.0', built: '2026-12-19' };
 </script>
 <script data-file="data/sources.js">
 // Every fact in the species and danger data points to one or more of these. type: field-guide, extension, agency, recipe (cooking and preserving pages), poison.
@@ -515,6 +515,40 @@ EW.sources = [
   { id:'nchfp-berryjam', title:'Berry Jams without Pectin', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/make-jam-jelly/jams/berry-jams-without-pectin/', type:'recipe' },
   { id:'nchfp-strawjam', title:'Strawberry Jam with Powdered Pectin', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/make-jam-jelly/jams/strawberry-jam-pectin/', type:'recipe' },
   { id:'nchfp-bluejam', title:'Blueberry-Spice Jam with Pectin', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/make-jam-jelly/jams/blueberry-spice-jam-with-pectin/', type:'recipe' },
+  { id:'ncsu-muscadine', title:'Vitis rotundifolia (Muscadine Grape)', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/vitis-rotundifolia/', type:'extension' },
+  { id:'ncsu-muscadine-garden', title:'Muscadine Grapes in the Home Garden', publisher:'NC State Extension', url:'https://content.ces.ncsu.edu/muscadine-grapes-in-the-home-garden', type:'extension' },
+  { id:'ncsu-smallfruits', title:'Extension Gardener Handbook: 14. Small Fruits', publisher:'NC State Extension', url:'https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits', type:'extension' },
+  { id:'nchfp-muscadine', title:'Freezing Grapes: Muscadine', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/freeze/fruits/freezing-grapes-muscadine/', type:'extension' },
+  { id:'nchfp-muscadine-jelly', title:'Muscadine or Scuppernong Jelly without Pectin', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/make-jam-jelly/jellies/muscadine-or-scuppernong-jelly-without-pectin/', type:'recipe' },
+  { id:'ncsu-beautyberry', title:'Callicarpa americana (American Beautyberry)', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/callicarpa-americana/common-name/american-beautyberry/', type:'extension' },
+  { id:'ufifas-ednatives', title:'Florida’s Edible Native Plants', publisher:'UF/IFAS Extension Gardening Solutions', url:'https://gardeningsolutions.ifas.ufl.edu/plants/edibles/floridas-edible-native-plants/', type:'extension' },
+  { id:'msstate-medallion', title:'2020 Mississippi Medallion Plants', publisher:'Mississippi State University Extension', url:'https://extension.msstate.edu/publications/2020-mississippi-medallion-plants', type:'extension' },
+  { id:'ncsu-yaupon', title:'Ilex vomitoria (Yaupon Holly)', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/ilex-vomitoria/common-name/yaupon-holly/', type:'extension' },
+  { id:'msstate-yaupon', title:'Yaupon hollies bring color to winter gardens', publisher:'Mississippi State University Extension', url:'https://extension.msstate.edu/news/southern-gardening/2022/yaupon-hollies-bring-color-winter-gardens', type:'extension' },
+  { id:'ncsu-privet', title:'Ligustrum sinense (Chinese Privet)', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/ligustrum-sinense/', type:'extension' },
+  { id:'ncsu-sawpalmetto', title:'Serenoa repens (Saw Palmetto)', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/serenoa-repens/', type:'extension' },
+  { id:'cornell-beachplum', title:'Beach Plums (Prunus maritima)', publisher:'Cornell University, Cornell Fruit Resources', url:'https://www.hort.cornell.edu/fruit/mfruit/beachplum.html', type:'extension' },
+  { id:'umass-nativefruits', title:'Native Fruits for the Home Garden', publisher:'UMass Amherst Extension', url:'https://ag.umass.edu/home-lawn-garden/fact-sheets/native-fruits-for-home-garden', type:'extension' },
+  { id:'rutgers-beachplum', title:'Ultra-Niche Crops Series: Beach Plum (FS1297)', publisher:'Rutgers Cooperative Extension', url:'https://njaes.rutgers.edu/fs1297/', type:'extension' },
+  { id:'ncsu-bunchberry', title:'Cornus canadensis (Bunchberry)', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/cornus-canadensis/', type:'extension' },
+  { id:'umaine-bunchberry', title:'Bunchberry', publisher:'University of Maine Cooperative Extension', url:'https://extension.umaine.edu/blueberries/weed-images/woody-weeds/bunchberry/', type:'extension' },
+  { id:'ncsu-pricklypear', title:'Opuntia humifusa (Eastern Prickly Pear)', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/opuntia-humifusa/', type:'extension' },
+  { id:'mdc-pricklypear', title:'Eastern Prickly Pear', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/eastern-prickly-pear', type:'field-guide' },
+  { id:'ncsu-mesacantha', title:'Opuntia mesacantha (Southeastern Prickly-pear Cactus)', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/opuntia-mesacantha/', type:'extension' },
+  { id:'ncsu-cranberry', title:'Vaccinium macrocarpon (American Cranberry)', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/vaccinium-macrocarpon/', type:'extension' },
+  { id:'umaine-cranberry', title:'Cranberry Facts and History', publisher:'University of Maine Cooperative Extension', url:'https://extension.umaine.edu/cranberries/cranberry-facts-and-history/', type:'extension' },
+  { id:'umaine-highbush', title:'Highbush Cranberry (not a true cranberry)', publisher:'University of Maine Cooperative Extension', url:'https://extension.umaine.edu/cranberries/highbush-cranberry/', type:'extension' },
+  { id:'nchfp-cranberries', title:'Freezing Cranberries', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/freeze/fruits/freezing-cranberries/', type:'extension' },
+  { id:'nchfp-cranberry-use', title:'Using and Preserving Cranberries', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/resources/entry/using-and-preserving-cranberries', type:'extension' },
+  { id:'ncsu-partridgeberry', title:'Mitchella repens (Partridgeberry)', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/mitchella-repens/', type:'extension' },
+  { id:'ncsu-rugosa', title:'Rosa rugosa (Rugosa Rose)', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/rosa-rugosa/', type:'extension' },
+  { id:'umaine-beachrose', title:'Beach Rose Fact Sheet (Signs of the Seasons)', publisher:'University of Maine Cooperative Extension', url:'https://extension.umaine.edu/signs-of-the-seasons/indicator-species/rose-fact-sheet/', type:'extension' },
+  { id:'mnap-rugosa', title:'Invasive Plants: Rugosa Rose', publisher:'Maine Natural Areas Program', url:'https://www.maine.gov/dacf/mnap/features/invasive_plants/rosa_rugosa.htm', type:'agency' },
+  { id:'nchfp-blueberries', title:'Freezing Blueberries or Huckleberries', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/freeze/fruits/freezing-blueberries-or-huckleberries/', type:'extension' },
+  { id:'nchfp-blackberries', title:'Freezing Blackberries or Dewberries', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/freeze/fruits/freezing-blackberries-or-dewberries/', type:'extension' },
+  { id:'nchfp-raspberries', title:'Freezing Raspberries', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/freeze/fruits/freezing-raspberries/', type:'extension' },
+  { id:'nchfp-persimmons', title:'Freezing Persimmons', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/freeze/fruits/freezing-persimmons/', type:'extension' },
+  { id:'nchfp-herbs', title:'Drying Herbs', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/dry/recipes/herbs/', type:'extension' },
   { id:'ncsu-beech', title:'Fagus grandifolia', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/fagus-grandifolia', type:'extension' },
   { id:'umn-wildfruits', title:'Minnesota’s Wild and Edible Fruits (FS-1133-A)', publisher:'University of Minnesota Extension (Hertz and Brown)', url:'https://conservancy.umn.edu/server/api/core/bitstreams/ff9feee6-de42-45c2-92ff-88bc8730b34c/content', type:'extension' },
   { id:'mdc-shaggymane', title:'Shaggy Mane', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/shaggy-mane', type:'field-guide' },
@@ -558,7 +592,7 @@ EW.DIFF = { beginner:{ label:'Beginner', icon:'🟢', chip:'chip-ok', why:'Disti
 EW.STATUS = { native:'Native', introduced:'Introduced', invasive:'Invasive: pick freely' };
 EW.RISK = { deadly:{ label:'Deadly', chip:'chip-bad', icon:'☠️' }, toxic:{ label:'Poisonous', chip:'chip-bad', icon:'⚠️' }, irritant:{ label:'Severe skin rash', chip:'chip-bad', icon:'⚠️' },
   unrated:{ label:'Not rated by the source', chip:'chip-n', icon:'❔' } };
-EW.HABITATS = { woods:'Woods', edges:'Woodland edges and thickets', open:'Fields, prairies and lawns', wet:'Wet places', disturbed:'Yards, roadsides and disturbed ground' };
+EW.HABITATS = { woods:'Woods', edges:'Woodland edges and thickets', open:'Fields, prairies and lawns', wet:'Wet places', coast:'Coasts, dunes and salt marshes', disturbed:'Yards, roadsides and disturbed ground' };
 EW.MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 EW.POISON = { us:'1-800-222-1222', src:'hrsa-poison' };
 EW.APPS = { 'houseplant':{ name:'Houseplant Guide', url:'https://beneathtrees.org/Houseplant_Guide/', why:'Sourced care for houseplants, with pet safety.' },
@@ -571,6 +605,7 @@ EW.APPS = { 'houseplant':{ name:'Houseplant Guide', url:'https://beneathtrees.or
    edible: [{part, months:[1-12], approx (months inferred from the source's bloom or growth timing), use}]
    noeat: parts or states never to eat · prep: required preparation (null if none) · cautions: other warnings
    look: [{d: id in EW.dangers or null, name, sci, risk: deadly|toxic|irritant|unrated, tell, src}]
+   cook: {steps, src, links} and store: {steps, src} (freezing or drying), each from a source the species cites
    harvest: sustainability and law notes · photo: {wiki, inat, file?} · sources: ids in EW.sources */
 EW.species = [
 {
@@ -704,9 +739,10 @@ EW.species = [
     {part:'Leaves', months:[], use:'Listed by Mississippi State Extension as edible (for drinks); details not given.'}],
   noeat:[], prep:null, cautions:['Thorns, scratches and chiggers.'],
   look:[{d:null, name:'Black raspberry and dewberry', sci:'Rubus species', risk:'unrated', tell:'Close relatives; brambles hybridize and are hard to tell apart even for botanists. The source does not list any as poisonous.', src:'mdc-blackberry'},{d:'poison-ivy', name:'Poison ivy', sci:'Toxicodendron radicans', risk:'irritant', contact:true, tell:'Grows in the same thickets and also has leaves of 3, but no thorns: blackberry has 3 or more leaflets and spiny stems. Its harm is from touching it, so watch where you reach while picking.', src:'uw-poisonivy'}],
+  store:{steps:['Pick fully ripe, firm berries. Wash them carefully in cold water and throw out soft, underripe or damaged fruit.','Dry pack: pack into containers, leaving headspace, or freeze them on a tray first and pack them as soon as they are frozen. Seal and freeze.','Sugar pack: gently mix ¾ cup sugar into each quart of berries, fill containers with headspace, seal and freeze.'], src:'nchfp-blackberries'},
   harvest:'Common. Get permission on private land, and take no more than a third of a patch.',
   cook:{steps:['Wash and crush fully ripe berries.','Measure the crushed berries into a kettle and bring to a boil over high heat, stirring constantly, as the recipe directs.','Process in a boiling water canner: 5 minutes for half-pints or pints at up to 1,000 ft; longer at higher altitude.'], src:'ncsu-blackberries', links:['ncsu-blackberries']},
-  photo:{wiki:'Rubus allegheniensis', inat:'Rubus allegheniensis'}, sources:['mdc-blackberry','msu-intro','ncsu-blackberries','uw-poisonivy']
+  photo:{wiki:'Rubus allegheniensis', inat:'Rubus allegheniensis'}, sources:['mdc-blackberry','msu-intro','ncsu-blackberries','uw-poisonivy','nchfp-blackberries']
 },
 {
   id:'red-mulberry', name:'Red mulberry', aka:['Mulberry'], sci:'Morus rubra', family:'Moraceae (mulberry family)',
@@ -909,9 +945,10 @@ EW.species = [
   noeat:[], prep:null, cautions:['Thorny canes.'],
   look:[{d:null, name:'Blackberries', sci:'Rubus species', risk:'unrated', tell:'Blackberry fruit stays solid on its core when picked; black raspberry comes off as a hollow cap.', src:'mdc-blackraspberry'},{d:'poison-ivy', name:'Poison ivy', sci:'Toxicodendron radicans', risk:'irritant', contact:true, tell:'Also has leaves of 3 and grows along the same edges, but has no prickles: raspberries have 3 or more leaflets and spiny stems. Its harm is from touching it.', src:'uw-poisonivy'},
     {d:null, name:'Wineberry', sci:'Rubus phoenicolasius', risk:'unrated', tell:'Slender straight prickles, red-purple sticky hairs and orange-red fruit.', src:'mdc-blackraspberry'}],
+  store:{steps:['Pick fully ripe, firm, well-colored berries and remove any that are immature or damaged. Wash and drain.','Dry pack: pack into containers, leaving headspace, or freeze them on a tray first and pack them as soon as they are frozen. Seal and freeze.','Sugar pack: mix ¾ cup sugar into each quart of berries carefully, so they do not crush, then pack with headspace, seal and freeze.'], src:'nchfp-raspberries'},
   harvest:'Native and common. Take no more than a third of a patch.',
   cook:{steps:['Wash the berries, then crush them. For seedless jam, heat the crushed berries until soft and press them through a sieve or food mill.','Combine 9 cups crushed berries with 6 cups sugar and bring slowly to a boil, stirring until the sugar dissolves.','Cook rapidly to or almost to the jellying point (less for a soft jam), stirring often as it thickens so it does not stick.','Fill hot, sterile jars, leaving ¼ inch headspace, and process in a boiling-water canner for the time the source gives for your altitude.'], src:'nchfp-berryjam', links:['nchfp-berryjam']},
-  photo:{wiki:'Rubus occidentalis', inat:'Rubus occidentalis'}, sources:['mdc-blackraspberry','msu-intro','uw-poisonivy','nchfp-berryjam']
+  photo:{wiki:'Rubus occidentalis', inat:'Rubus occidentalis'}, sources:['mdc-blackraspberry','msu-intro','uw-poisonivy','nchfp-berryjam','nchfp-raspberries']
 },
 {
   id:'persimmon', name:'American persimmon', aka:['Persimmon','Common persimmon'], sci:'Diospyros virginiana', family:'Ebenaceae (ebony family)',
@@ -925,9 +962,10 @@ EW.species = [
   noeat:['Unripe fruit: strongly astringent and puckering'],
   prep:null, cautions:[],
   look:[],
+  store:{steps:['Use orange, soft-ripe persimmons. Sort, wash, peel and cut them into sections.','Press the fruit through a sieve to make a purée. For a better product, add ⅛ teaspoon ascorbic acid to each quart.','Purée from native persimmons needs no sugar. Pack it into containers, leaving headspace. Seal and freeze.'], src:'nchfp-persimmons'},
   harvest:'Native; gather fallen ripe fruit. Wildlife eat it too.',
   cook:{steps:['Wait until the fruit is wrinkled and squishy: the bitterness fades as it ripens.','Mash the fruit to separate the seeds and skin, and use the pulp in baking.','Indiana persimmon pudding: fold the dry ingredients into the persimmon mixture and bake in an 8-inch pan at 325°F for about 50 minutes.'], src:['mdc-wildedibles','lincoln-persimmon'], links:['lincoln-persimmon']},
-  photo:{wiki:'Diospyros virginiana', inat:'Diospyros virginiana'}, sources:['mdc-persimmon','msu-intro','mdc-wildedibles','lincoln-persimmon']
+  photo:{wiki:'Diospyros virginiana', inat:'Diospyros virginiana'}, sources:['mdc-persimmon','msu-intro','mdc-wildedibles','lincoln-persimmon','nchfp-persimmons']
 },
 {
   id:'serviceberry', name:'Serviceberry', aka:['Downy serviceberry','Juneberry','Shadbush'], sci:'Amelanchier arborea', family:'Rosaceae (rose family)',
@@ -1203,9 +1241,10 @@ EW.species = [
   edible:[{part:'Ripe berries', months:[6,7,8], use:'Raw, or in pies, muffins, jams and preserves.'}],
   noeat:[], prep:null, cautions:[],
   look:[{d:null, name:'Black huckleberry', sci:'Gaylussacia baccata', risk:'unrated', tell:'Tiny yellow resin dots on the leaf undersides and leathery fruit with 10 small nutlets. Rare in places: it is critically imperiled in Missouri.', src:'mdc-blueberry'}],
+  store:{steps:['Pick full-flavored, ripe berries. Remove leaves, stems and immature or damaged berries.','Dry pack: do not wash them first, since washing makes the skins tougher. Pack into containers, leaving headspace, or freeze them on a tray and pack them as soon as they are frozen. Seal and freeze.','Wash the berries before using them.'], src:'nchfp-blueberries'},
   harvest:'Native; berries ripen over a long season. Take a share.',
   cook:{steps:['Wash 2½ pints ripe blueberries and crush them thoroughly, one layer at a time, in a saucepan.','Add 1 tablespoon lemon juice, ½ teaspoon nutmeg or cinnamon and ¾ cup water. Stir in 1 box powdered pectin and bring to a full rolling boil over high heat, stirring often.','Add 5½ cups sugar, return to a full rolling boil, and boil hard 1 minute, stirring constantly. Remove from heat and skim off the foam.','Fill sterile jars, leaving ¼ inch headspace, and process in a boiling-water canner for the time the source gives.'], src:'nchfp-bluejam', links:['nchfp-bluejam']},
-  photo:{wiki:'Vaccinium pallidum', inat:'Vaccinium pallidum'}, sources:['mdc-blueberry','nchfp-bluejam']
+  photo:{wiki:'Vaccinium pallidum', inat:'Vaccinium pallidum'}, sources:['mdc-blueberry','nchfp-bluejam','nchfp-blueberries']
 },
 {
   id:'henbit', name:'Henbit', aka:['Henbit dead-nettle'], sci:'Lamium amplexicaule', family:'Lamiaceae (mint family)',
@@ -1278,8 +1317,9 @@ EW.species = [
   edible:[{part:'Leaves, fresh or dried', months:[5,6,7,8], approx:true, use:'An herb like oregano or thyme: sauces, bread, salads, marinades; also brewed as tea.'}],
   noeat:[], prep:null, cautions:[],
   look:[{d:null, name:'Bradbury beebalm', sci:'Monarda bradburiana', risk:'unrated', tell:'Very similar, but its leaves have no stalks.', src:'mdc-bergamot'}],
+  store:{steps:['Harvest just before the flowers first open, in the early morning after the dew has dried. Avoid bruising the leaves.','Rinse in cool water, shake off the excess and discard bruised or soiled leaves.','Dry the leaves in warm, dry, well-ventilated air until the moisture is gone; sun drying costs flavor and color.'], src:'nchfp-herbs'},
   harvest:'Native; a favorite of butterflies and hummingbirds.',
-  photo:{wiki:'Monarda fistulosa', inat:'Monarda fistulosa'}, sources:['mdc-bergamot','msu-intro']
+  photo:{wiki:'Monarda fistulosa', inat:'Monarda fistulosa'}, sources:['mdc-bergamot','msu-intro','nchfp-herbs']
 },
 {
   id:'beech', name:'American beech', aka:['Beech','Beechnut'], sci:'Fagus grandifolia', family:'Fagaceae (beech family)',
@@ -1328,9 +1368,10 @@ EW.species = [
   edible:[{part:'Ripe fruit', months:[6,7,8], approx:true, use:'Eaten like blackberries.'}],
   noeat:[], prep:null, cautions:['Curved prickles.'],
   look:[{d:null, name:'Blackberry', sci:'Rubus allegheniensis', risk:'unrated', tell:'Blackberry is bushier, with taller, upright canes.', src:'mdc-dewberry'}],
+  store:{steps:['Pick fully ripe, firm berries. Wash them carefully in cold water and throw out soft, underripe or damaged fruit.','Dry pack: pack into containers, leaving headspace, or freeze them on a tray first and pack them as soon as they are frozen. Seal and freeze.','Sugar pack: gently mix ¾ cup sugar into each quart of berries, fill containers with headspace, seal and freeze.'], src:'nchfp-blackberries'},
   harvest:'Native; many birds and mammals eat the fruit. Take no more than a third.',
   cook:{steps:['Wash the berries, then crush them. For seedless jam, heat the crushed berries until soft and press them through a sieve or food mill.','Combine 9 cups crushed berries with 6 cups sugar and bring slowly to a boil, stirring until the sugar dissolves.','Cook rapidly to or almost to the jellying point (less for a soft jam), stirring often as it thickens so it does not stick.','Fill hot, sterile jars, leaving ¼ inch headspace, and process in a boiling-water canner for the time the source gives for your altitude.'], src:'nchfp-berryjam', links:['nchfp-berryjam']},
-  photo:{wiki:'Rubus flagellaris', inat:'Rubus flagellaris'}, sources:['mdc-dewberry','msu-intro','ohio-seasonal','nchfp-berryjam']
+  photo:{wiki:'Rubus flagellaris', inat:'Rubus flagellaris'}, sources:['mdc-dewberry','msu-intro','ohio-seasonal','nchfp-berryjam','nchfp-blackberries']
 },
 {
   id:'amaranth', name:'Amaranth', aka:['Redroot pigweed','Common amaranth','Pigweed'], sci:'Amaranthus retroflexus', family:'Amaranthaceae (amaranth family)',
@@ -1697,8 +1738,9 @@ EW.species = [
   noeat:[], prep:null,
   cautions:[],
   look:[{d:null, name:'Lowbush blueberry', sci:'Vaccinium pallidum', risk:'unrated', tell:'Also edible. Black huckleberry has tiny yellow resin dots under the leaves and leathery fruit with 10 small nutlets.', src:'mdc-blueberry'}],
+  store:{steps:['Pick full-flavored, ripe berries. Remove leaves, stems and immature or damaged berries.','Dry pack: do not wash them first, since washing makes the skins tougher. Pack into containers, leaving headspace, or freeze them on a tray and pack them as soon as they are frozen. Seal and freeze.','Wash the berries before using them.'], src:'nchfp-blueberries'},
   harvest:'Critically imperiled in Missouri; leave it be there.',
-  photo:{wiki:'Gaylussacia baccata', inat:'Gaylussacia baccata'}, sources:['ncsu-huckleberry','mdc-blueberry']
+  photo:{wiki:'Gaylussacia baccata', inat:'Gaylussacia baccata'}, sources:['ncsu-huckleberry','mdc-blueberry','nchfp-blueberries']
 },
 {
   id:'highbush-cranberry', name:'Highbush cranberry', aka:['American cranberrybush'], sci:'Viburnum opulus var. americanum', family:'Viburnaceae (moschatel family; formerly Adoxaceae)',
@@ -1852,8 +1894,9 @@ EW.species = [
   cautions:[],
   look:[{d:null, name:'Hairy mountain mint', sci:'Pycnanthemum pilosum', risk:'unrated', tell:'Quite hairy, with wider leaves that are hairy underneath.', src:'mdc-mountainmint'},
     {d:null, name:'Common mountain mint', sci:'Pycnanthemum virginianum', risk:'unrated', tell:'Hairs on the stem angles and leaves more than ¼ in wide; more common in moist or wet places.', src:'mdc-mountainmint'}],
+  store:{steps:['Harvest just before the flowers first open, in the early morning after the dew has dried. Avoid bruising the leaves.','Rinse in cool water, shake off the excess and discard bruised or soiled leaves.','Dry the leaves in warm, dry, well-ventilated air until the moisture is gone; sun drying costs flavor and color.'], src:'nchfp-herbs'},
   harvest:'Native.',
-  photo:{wiki:'Pycnanthemum tenuifolium', inat:'Pycnanthemum tenuifolium'}, sources:['mdc-mountainmint']
+  photo:{wiki:'Pycnanthemum tenuifolium', inat:'Pycnanthemum tenuifolium'}, sources:['mdc-mountainmint','nchfp-herbs']
 },
 {
   id:'honey-locust', name:'Honey locust', aka:[], sci:'Gleditsia triacanthos', family:'Fabaceae (pea family)',
@@ -1990,6 +2033,139 @@ EW.species = [
   cook:{steps:['Trim off the tender edges and slice them.','Cook the slices in butter, then drain and pat them dry.','For a treat MDC suggests, coat them with a sugar syrup and refrigerate: the result tastes like watermelon candy.'], src:'mdc-dryadssaddle', links:['mdc-dryadssaddle']},
   harvest:'Found statewide in Missouri, May to October.',
   photo:{wiki:'Cerioporus squamosus', inat:'Cerioporus squamosus'}, sources:['mdc-dryadssaddle','mdc-mag-wildedibles']
+},
+{
+  id:'muscadine', name:'Muscadine grape', aka:['Scuppernong','Southern fox grape'], sci:'Vitis rotundifolia (syn. Muscadinia rotundifolia)', family:'Vitaceae (grape family)',
+  group:'fruits', kind:'plant', diff:'careful', status:'native', form:['vine'], habitat:['woods','edges','wet'],
+  where:'Dry upland forests with sandy or rocky soil, swamps, roadsides and thickets. Native to the southeastern United States, growing wild from Delaware through Texas.',
+  size:'A climbing, woody vine with several stems',
+  features:['Shiny, rounded leaves with coarse, blunt teeth, sometimes 3-lobed, alternate on the vine','Tendrils are simple, not forked like the tendrils of other native wild grapes','Young bark smooth and dark greenish brown; older bark dark brown with vertical grooves','Thick-skinned berries ½ to 1 in, dark purple, purplish black or bronze, single or in small groups rather than big clusters'],
+  edible:[{part:'Grapes', months:[8,9,10], use:'The whole fruit is edible: eat it fresh, or make it into juice, jelly, pies or wine. Native Americans dried muscadines long before Europeans arrived.'}],
+  noeat:['Any “grape” without tendrils, toothed leaves and true grape seeds'], prep:null,
+  cautions:['Male and female flowers grow on separate vines, so only some wild vines bear fruit.'],
+  look:[{d:'moonseed', name:'Moonseed', sci:'Menispermum canadense', risk:'toxic', tell:'Moonseed has no tendrils, its leaves have no teeth, and each berry holds one flat, crescent-shaped seed. Muscadines have simple tendrils and toothed leaves. Cut a berry open before eating.', src:'mdc-moonseed'}],
+  cook:{steps:['Pick grapes at the just ripe stage. Wash and crush them.','Without adding water, boil and simmer about 10 minutes, stirring constantly, then press the juice from the hot grapes.','Refrigerate the juice overnight, then strain it through a cloth jelly bag without squeezing the bag.','Follow the tested recipe for the jelly itself: 4 cups juice to 3 cups sugar, cooked and processed exactly as written.'], src:'nchfp-muscadine-jelly', links:['nchfp-muscadine-jelly']},
+  store:{steps:['Pick fully ripe, firm, sweet grapes. Sort, stem and wash them.','Deseeded: separate the pulp from the hulls, keeping both. Heat the pulp to boiling to free the seeds, then remove them.','Boil the hulls in the juice until tender, 15 to 20 minutes, and mix them back with the pulp.','Stir in 1 part sugar to 6 parts grapes until it dissolves. Cool, pack with headspace, seal and freeze.'], src:'nchfp-muscadine'},
+  harvest:'Wild muscadines ripen from August into early October, the clusters in the order they bloomed. Birds and other wildlife eat them too, so take a share.',
+  photo:{wiki:'Vitis rotundifolia', inat:'Vitis rotundifolia'}, sources:['ncsu-muscadine','ncsu-muscadine-garden','ncsu-smallfruits','mdc-moonseed','nchfp-muscadine-jelly','nchfp-muscadine','ufifas-ednatives']
+},
+{
+  id:'beautyberry', name:'American beautyberry', aka:['French mulberry','Sour-bush'], sci:'Callicarpa americana', family:'Lamiaceae (mint family)',
+  group:'fruits', kind:'plant', diff:'beginner', status:'native', form:['shrub'], habitat:['edges','open','wet'],
+  where:'Open meadows, thickets, woodlands and the edges of ponds, ditches and streams, in sun or part shade. Native to the central and southeastern United States.',
+  size:'3 to 8 ft tall, with long, arching branches',
+  features:['Opposite leaves 3½ to 6 in long, ovate to elliptic, with saw-toothed edges; often woolly underneath','Small pink, violet, blue or white flowers in clusters at the leaf bases, June to July','Tight whorls of small purple berries, about ¼ in, circling the stem at each pair of leaves','Berries appear August to October and may last into winter'],
+  edible:[{part:'Berries', months:[8,9,10], use:'Edible raw but with very little flavor, and astringent; most often made into jelly, which needs a lot of sugar.'}],
+  noeat:[], prep:null,
+  cautions:[],
+  look:[{d:null, name:'Asian beautyberries', sci:'Callicarpa japonica', risk:'unrated', tell:'NC State lists several planted Asian beautyberries (Callicarpa japonica, C. dichotoma, C. bodinieri) as often confused with it. Their edibility is not stated, so pick only wild native plants you are sure of.', src:'ncsu-beautyberry'}],
+  harvest:'Birds, deer and many small mammals eat the berries well into fall and winter. Take a share.',
+  photo:{wiki:'Callicarpa americana', inat:'Callicarpa americana'}, sources:['ncsu-beautyberry','ufifas-ednatives','msstate-medallion']
+},
+{
+  id:'yaupon', name:'Yaupon holly', aka:['Yaupon'], sci:'Ilex vomitoria', family:'Aquifoliaceae (holly family)',
+  group:'flowers', kind:'plant', diff:'careful', status:'native', form:['shrub','tree'], habitat:['woods','edges','coast'],
+  where:'Coastal areas and woodlands from Virginia south to Florida and west to Texas. It tolerates salt spray, drought and occasional flooding.',
+  size:'An evergreen shrub or small tree, 10 to 20 ft tall, often in thickets',
+  features:['Evergreen, glossy, leathery leaves 1 to 1½ in long, alternate, elliptic with rounded tips and toothed edges that are not prickly','Thin, smooth, light gray to almost white bark','Small greenish white flowers in spring, March to May','Clusters of bright red berries about ¼ in on female plants, from fall into winter'],
+  edible:[{part:'Young leaves, for tea', months:[], use:'Pick young leaves, brown and dry them in an oven, then steep them in hot water to make yaupon tea. The leaves contain caffeine.'}],
+  noeat:['Berries: NC State lists the fruit as poisonous, causing nausea, vomiting and diarrhea'], prep:'Dry the leaves before steeping them; this is a tea, not a food.',
+  cautions:['The leaves contain caffeine.','The name vomitoria comes from a ceremonial drink that caused purging when taken in large quantities.','NC State lists other hollies, including dahoon and possumhaw, as often confused with yaupon.'],
+  look:[{d:null, name:'Chinese privet', sci:'Ligustrum sinense', risk:'toxic', tell:'Privet leaves are opposite, 1 to 2 in long and thin; yaupon leaves are alternate, leathery and toothed. NC State lists privet fruit and leaves as poisonous.', src:'ncsu-privet'}],
+  harvest:'Only female plants bear berries, but leaves can be picked from any plant. Get permission on land you do not own.',
+  photo:{wiki:'Ilex vomitoria', inat:'Ilex vomitoria'}, sources:['ncsu-yaupon','ncsu-privet','msstate-yaupon','ufifas-ednatives']
+},
+{
+  id:'saw-palmetto', name:'Saw palmetto', aka:[], sci:'Serenoa repens', family:'Arecaceae (palm family)',
+  group:'fruits', kind:'plant', diff:'careful', status:'native', form:['shrub'], habitat:['coast','woods'],
+  where:'Sandy coastal dunes and the understory of pine forests, from South Carolina through Florida, where it is abundant, to Mississippi.',
+  size:'4 to 8 ft tall, spreading into dense thickets on creeping trunks',
+  features:['Fan-shaped leaves up to 3 ft long, about 20 narrow, pointed segments on a bare stalk','Leaf stalks lined with fine, sharp teeth, which give it its name','Creamy white, fragrant flowers in dense branched clusters up to 3 ft long, spring and summer','Yellowish fruits ½ to 1 in, longer than wide, ripening black from August through October'],
+  edible:[{part:'Ripe fruit', months:[8,9,10], use:'Edible but foul-tasting. UF/IFAS Extension lists it with plants to eat with caution.'}],
+  noeat:[], prep:null,
+  cautions:['In Florida, picking the berries requires a Native Plant Harvesting Permit, and fines apply even on private property.','The berries are an important food for many mammals and birds.'],
+  look:[{d:null, name:'Dwarf palmetto', sci:'Sabal minor', risk:'unrated', tell:'NC State lists it as often confused with saw palmetto. Saw palmetto has sharp teeth along the leaf stalks and a creeping trunk.', src:'ncsu-sawpalmetto'}],
+  harvest:'Permit required in Florida. Elsewhere, get permission and leave most of the fruit for wildlife.',
+  photo:{wiki:'Serenoa repens', inat:'Serenoa repens'}, sources:['ncsu-sawpalmetto','ufifas-ednatives']
+},
+{
+  id:'beach-plum', name:'Beach plum', aka:[], sci:'Prunus maritima', family:'Rosaceae (rose family)',
+  group:'fruits', kind:'plant', diff:'beginner', status:'native', form:['shrub'], habitat:['coast'],
+  where:'Sandy coasts and dunes of the North Atlantic, from Newfoundland to North Carolina; most common from northern Massachusetts to southern New Jersey.',
+  size:'4 to 10 ft tall; seaside plants become low and gnarled',
+  features:['A suckering shrub, often quite thorny','Masses of white or pink flowers in mid-May, later than most other stone fruits','Plums ½ to 1 in across, reddish to deep purple (rarely yellow) with a waxy bloom','Crisp, tart, juicy flesh around a single pit'],
+  edible:[{part:'Plums', months:[8,9], approx:true, use:'Quite tart, so rarely eaten raw; traditionally made into jam and jelly.'}],
+  noeat:['Pits: plums are in the same genus as black cherry, whose pits contain cyanide-forming compounds (NC State)'], prep:null,
+  cautions:[],
+  look:[],
+  harvest:'Get permission first. Wild beach plums ripen in late summer, around early September in the Northeast.',
+  photo:{wiki:'Prunus maritima', inat:'Prunus maritima'}, sources:['cornell-beachplum','umass-nativefruits','rutgers-beachplum','ncsu-blackcherry']
+},
+{
+  id:'bunchberry', name:'Bunchberry', aka:['Canadian dwarf cornel','Creeping dogwood'], sci:'Cornus canadensis', family:'Cornaceae (dogwood family)',
+  group:'fruits', kind:'plant', diff:'beginner', status:'native', form:['shrub','herb'], habitat:['woods'],
+  where:'Cool, moist, acidic woods across Canada and the northern United States, and south in the Appalachians to Virginia.',
+  size:'6 in to 1 ft tall, carpeting the ground from rhizomes',
+  features:['Glossy, oval leaves 1 to 2 in long with smooth edges, crowded near the top of the stem in a false whorl','A tiny greenish yellow flower cluster framed by four white, petal-like bracts, like a small flowering dogwood, in late spring','A tight bunch of bright red berries in the center of the leaves','Berries ripen in August and often stay into late fall'],
+  edible:[{part:'Berries', months:[8,9,10], approx:true, use:'Edible; add them to puddings, preserves and sauces.'}],
+  noeat:[], prep:null,
+  cautions:[],
+  look:[],
+  harvest:'Birds eat the berries too. Take a share and leave the plants undisturbed.',
+  photo:{wiki:'Cornus canadensis', inat:'Cornus canadensis'}, sources:['ncsu-bunchberry','umaine-bunchberry']
+},
+{
+  id:'prickly-pear', name:'Eastern prickly pear', aka:['Devil’s tongue','Smooth prickly pear'], sci:'Opuntia humifusa', family:'Cactaceae (cactus family)',
+  group:'fruits', kind:'plant', diff:'beginner', status:'native', form:['shrub'], habitat:['open','coast'],
+  where:'Dry, sandy or rocky ground in full sun, including coastal sites. Native to the eastern and central United States into Ontario.',
+  size:'6 to 12 in tall, sprawling 1 to 1½ ft wide',
+  features:['Flat, fleshy green pads 2 to 10 in across, usually without long spines','Clusters of tiny reddish brown barbed bristles (glochids) dotting the pads','Large, waxy yellow to gold flowers with reddish centers at the pad tips, early spring to early summer','Oblong fruit 1 to 3 in long, ripening from green to red or purple in late summer and often staying through winter'],
+  edible:[{part:'Fruit', months:[8,9], approx:true, use:'Used to make candies and jams; the flavor can be bland, sour or sweet.'},{part:'Pads', months:[], use:'Eaten raw or cooked once every bristle is removed; they have a slippery texture.'}],
+  noeat:[], prep:'Remove every bristle (glochid) from the pads and fruit before eating; peel the fruit.',
+  cautions:['The barbed bristles lodge in skin and cause irritation. Wear protective gloves.'],
+  look:[{d:null, name:'Southeastern prickly pear', sci:'Opuntia mesacantha', risk:'unrated', tell:'Also has edible fruit. It has a few long, pale spines up to 1 in on its pads; eastern prickly pear has none. Both have the barbed bristles.', src:'ncsu-mesacantha'}],
+  harvest:'Wear protective gloves. Take a few fruits or pads and leave the plant in place: the Missouri Department of Conservation asks people not to take plants from natural settings.',
+  photo:{wiki:'Opuntia humifusa', inat:'Opuntia humifusa'}, sources:['ncsu-pricklypear','ncsu-mesacantha','mdc-pricklypear']
+},
+{
+  id:'cranberry', name:'American cranberry', aka:['Large cranberry'], sci:'Vaccinium macrocarpon', family:'Ericaceae (heath family)',
+  group:'fruits', kind:'plant', diff:'beginner', status:'native', form:['shrub','vine'], habitat:['wet'],
+  where:'Acidic bogs, swamps and marshy ground of northeastern North America, west to the Great Lakes and north into eastern Canada.',
+  size:'A low, trailing evergreen, 1 to 3 ft, forming dense mats',
+  features:['Small, glossy, leathery evergreen leaves under 1 in, alternate, whitish underneath','Fine, vine-like runners rooting along the ground into a mat','Small flowers with four thin white petals and a dark central cone, on pink stalks, May to July','Round red berries about ½ in, ripening late summer into fall'],
+  edible:[{part:'Berries', months:[8,9,10,11], use:'Very tart raw; cook them into sauce or add fresh or dried to recipes. High in natural pectin.'}],
+  noeat:[], prep:null,
+  cautions:[],
+  look:[{d:null, name:'Highbush cranberry', sci:'Viburnum opulus', risk:'unrated', tell:'Also edible, and in this guide. Highbush cranberry is a tall Viburnum shrub in a different family; the true cranberry is a low, trailing plant of bogs.', src:'umaine-highbush'}],
+  store:{steps:['Choose firm, deep red berries with glossy skins. Stem and sort them, then wash and drain.','Dry pack: pack into containers, leaving headspace, or freeze them on a tray first and pack them as soon as they are frozen. Seal and freeze.','Frozen cranberries keep up to a year. To use, rinse them in cold water and drain well.'], src:'nchfp-cranberries'},
+  harvest:'Wild cranberries ripen from late September into October in the Northeast. Get permission, and stay off commercial bogs.',
+  photo:{wiki:'Vaccinium macrocarpon', inat:'Vaccinium macrocarpon'}, sources:['ncsu-cranberry','umaine-cranberry','umaine-highbush','nchfp-cranberries','nchfp-cranberry-use']
+},
+{
+  id:'partridgeberry', name:'Partridgeberry', aka:['Twinberry'], sci:'Mitchella repens', family:'Rubiaceae (madder family)',
+  group:'fruits', kind:'plant', diff:'beginner', status:'native', form:['herb'], habitat:['woods','wet'],
+  where:'Forests, stream banks, rotten logs and bottomlands of eastern and central North America, in part to full shade.',
+  size:'2 to 3 in tall, creeping about a foot',
+  features:['Small, oval to heart-shaped, opposite evergreen leaves up to ¾ in, glossy dark green with whitish veins','Delicate trailing stems that root where they touch the ground','Fragrant, funnel-shaped white flowers in pairs that share one base','Each pair of flowers makes one round, bright red berry, about ¼ in, with two tiny dimples'],
+  edible:[{part:'Berries', months:[], use:'Edible but rather tasteless. The berries often stay on the plant through winter.'}],
+  noeat:[], prep:null,
+  cautions:[],
+  look:[],
+  harvest:'It grows slowly, and turkeys, quail and small mammals eat the berries. Take only a few.',
+  photo:{wiki:'Mitchella repens', inat:'Mitchella repens'}, sources:['ncsu-partridgeberry']
+},
+{
+  id:'rugosa-rose', name:'Rugosa rose', aka:['Beach rose','Sea tomato'], sci:'Rosa rugosa', family:'Rosaceae (rose family)',
+  group:'fruits', kind:'plant', diff:'beginner', status:'invasive', form:['shrub'], habitat:['coast','open'],
+  where:'Coasts and dunes, roadsides and open ground in sun; naturalized throughout the northeastern states and parts of Canada. Native to eastern Asia.',
+  size:'4 to 7 ft tall, forming dense thickets',
+  features:['Compound leaves of 5 to 9 toothed leaflets, 1 to 2 in long, heavily veined so they look wrinkled','Stout stems densely covered in straight, needle-like prickles','Fragrant dark pink (sometimes white) flowers 2 to 3 in wide with 5 petals and many yellow stamens, June into summer','Round, cherry-like hips about 1 in, ripening glossy red to orange by late summer'],
+  edible:[{part:'Hips', months:[8,9,10,11], approx:true, use:'Made into teas, jams and jellies. The hips are the commercial source of rose hip tea.'}],
+  noeat:[], prep:null,
+  cautions:['Wear gloves: the stems are thick with prickles.'],
+  look:[],
+  harvest:'Invasive along the coast in New England, Virginia and parts of Canada, and on Maine’s invasive plant lists. Pick freely, and do not plant it.',
+  photo:{wiki:'Rosa rugosa', inat:'Rosa rugosa'}, sources:['ncsu-rugosa','umaine-beachrose','mnap-rugosa']
 }
 ];
 </script>
@@ -2027,7 +2203,7 @@ EW.dangers = [
   where:'Bottomland and moist woods, stream thickets, fencerows and roadsides.',
   harm:'All parts are toxic if eaten, and the fruit is considered poisonous. Keep it away from children and pets.',
   confusion:'Mistaken for wild grapes. Grapes have tendrils, toothed leaves, shredding bark and pear-shaped seeds.',
-  mistaken:['wild-grapes'], photo:{wiki:'Menispermum canadense', inat:'Menispermum canadense'}, sources:['mdc-moonseed','mdc-grapes']
+  mistaken:['wild-grapes','muscadine'], photo:{wiki:'Menispermum canadense', inat:'Menispermum canadense'}, sources:['mdc-moonseed','mdc-grapes']
 },
 {
   id:'lily-of-the-valley', name:'Lily of the valley', sci:'Convallaria majalis', family:'Asparagaceae (asparagus family)', kind:'plant', risk:'deadly', status:'introduced',
@@ -2548,6 +2724,14 @@ function cookSection(p) {
   ${links.length ? `<h3>Recipes and how-tos</h3><ul class="ew-recipes">${links.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${x.type === 'recipe' ? '🍳 ' : '📄 '}${esc(x.title)}</a><span>${esc(x.publisher)}</span></li>`).join('')}</ul>` : ''}
   <p class="ew-note">Only from university extension services and state agencies. For canning, follow a tested recipe exactly.</p></section>`;
 }
+// Keep it: freezing and drying steps from the National Center for Home Food Preservation (or the species' own source)
+function storeSection(p) {
+  const c = p.store; if (!c) return '';
+  const s = SRC(c.src);
+  return `<section class="ew-sec ew-cook ew-store"><h2>Keep it</h2>
+  <ol class="ew-list ew-steps">${c.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+  ${s ? `<p class="ew-note">Steps from <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> (${esc(s.publisher)}). Freeze at 0°F or below.</p>` : ''}</section>`;
+}
 const srcLine = id => { const s = SRC(id); return s ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>, ${esc(s.publisher)}</li>` : ''; };
 const FROND = `<svg class="ew-frond" viewBox="0 0 340 310" aria-hidden="true"><g fill="var(--fern-pale)" stroke="var(--fern-dk)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M302.4 278.7 Q345.1 260.2 357.4 215.3 Q314.7 233.8 302.4 278.7Z"/><path d="M302.4 278.7 L346.4 228.0" fill="none" stroke-width="1"/><path d="M302.4 278.7 Q263.1 253.6 219.0 268.6 Q258.2 293.7 302.4 278.7Z"/><path d="M302.4 278.7 L235.7 270.6" fill="none" stroke-width="1"/><path d="M294.4 259.4 Q334.4 239.9 344.3 196.5 Q304.3 216.0 294.4 259.4Z"/><path d="M294.4 259.4 L334.3 209.1" fill="none" stroke-width="1"/><path d="M294.4 259.4 Q255.9 237.1 214.4 253.2 Q252.9 275.5 294.4 259.4Z"/><path d="M294.4 259.4 L230.4 254.4" fill="none" stroke-width="1"/><path d="M285.7 240.6 Q323.0 220.4 330.5 178.7 Q293.3 198.9 285.7 240.6Z"/><path d="M285.7 240.6 L321.5 191.0" fill="none" stroke-width="1"/><path d="M285.7 240.6 Q248.1 221.0 209.4 238.1 Q247.0 257.7 285.7 240.6Z"/><path d="M285.7 240.6 L224.6 238.6" fill="none" stroke-width="1"/><path d="M276.3 222.4 Q310.7 201.6 316.1 161.7 Q281.6 182.5 276.3 222.4Z"/><path d="M276.3 222.4 L308.1 173.8" fill="none" stroke-width="1"/><path d="M276.3 222.4 Q239.8 205.4 203.7 223.3 Q240.2 240.2 276.3 222.4Z"/><path d="M276.3 222.4 L218.2 223.1" fill="none" stroke-width="1"/><path d="M266.1 204.7 Q297.7 183.6 301.0 145.6 Q269.3 166.8 266.1 204.7Z"/><path d="M266.1 204.7 L294.0 157.4" fill="none" stroke-width="1"/><path d="M266.1 204.7 Q230.8 190.3 197.5 208.8 Q232.8 223.2 266.1 204.7Z"/><path d="M266.1 204.7 L211.2 208.0" fill="none" stroke-width="1"/><path d="M255.1 187.6 Q283.9 166.3 285.4 130.5 Q256.5 151.8 255.1 187.6Z"/><path d="M255.1 187.6 L279.3 141.9" fill="none" stroke-width="1"/><path d="M255.1 187.6 Q221.3 175.6 190.7 194.5 Q224.5 206.5 255.1 187.6Z"/><path d="M255.1 187.6 L203.6 193.1" fill="none" stroke-width="1"/><path d="M243.3 171.1 Q269.5 149.9 269.2 116.2 Q243.1 137.5 243.3 171.1Z"/><path d="M243.3 171.1 L264.1 127.2" fill="none" stroke-width="1"/><path d="M243.3 171.1 Q211.1 161.3 183.3 180.4 Q215.6 190.1 243.3 171.1Z"/><path d="M243.3 171.1 L195.3 178.5" fill="none" stroke-width="1"/><path d="M230.8 155.2 Q254.3 134.2 252.6 102.9 Q229.2 123.8 230.8 155.2Z"/><path d="M230.8 155.2 L248.2 113.3" fill="none" stroke-width="1"/><path d="M230.8 155.2 Q200.4 147.5 175.3 166.4 Q205.8 174.1 230.8 155.2Z"/><path d="M230.8 155.2 L186.4 164.2" fill="none" stroke-width="1"/><path d="M217.6 139.8 Q238.4 119.4 235.5 90.4 Q214.7 110.8 217.6 139.8Z"/><path d="M217.6 139.8 L231.9 100.3" fill="none" stroke-width="1"/><path d="M217.6 139.8 Q189.0 134.0 166.6 152.6 Q195.2 158.4 217.6 139.8Z"/><path d="M217.6 139.8 L176.8 150.1" fill="none" stroke-width="1"/><path d="M203.6 125.0 Q221.8 105.4 217.9 78.8 Q199.7 98.5 203.6 125.0Z"/><path d="M203.6 125.0 L215.0 88.1" fill="none" stroke-width="1"/><path d="M203.6 125.0 Q177.1 120.9 157.3 138.9 Q183.8 143.1 203.6 125.0Z"/><path d="M203.6 125.0 L166.5 136.2" fill="none" stroke-width="1"/><path d="M188.8 110.8 Q204.6 92.1 199.9 68.1 Q184.1 86.8 188.8 110.8Z"/><path d="M188.8 110.8 L197.7 76.7" fill="none" stroke-width="1"/><path d="M188.8 110.8 Q164.5 108.1 147.2 125.4 Q171.5 128.1 188.8 110.8Z"/><path d="M188.8 110.8 L155.5 122.5" fill="none" stroke-width="1"/><path d="M173.3 97.1 Q186.7 79.7 181.6 58.3 Q168.1 75.7 173.3 97.1Z"/><path d="M173.3 97.1 L179.9 66.0" fill="none" stroke-width="1"/><path d="M173.3 97.1 Q151.3 95.7 136.4 112.0 Q158.4 113.4 173.3 97.1Z"/><path d="M173.3 97.1 L143.8 109.0" fill="none" stroke-width="1"/><path d="M157.0 84.0 Q168.2 68.1 162.8 49.3 Q151.6 65.3 157.0 84.0Z"/><path d="M157.0 84.0 L161.6 56.2" fill="none" stroke-width="1"/><path d="M157.0 84.0 Q137.4 83.6 124.9 98.6 Q144.4 99.0 157.0 84.0Z"/><path d="M157.0 84.0 L131.3 95.7" fill="none" stroke-width="1"/><path d="M139.9 71.5 Q149.1 57.2 143.7 41.1 Q134.5 55.4 139.9 71.5Z"/><path d="M139.9 71.5 L142.9 47.2" fill="none" stroke-width="1"/><path d="M139.9 71.5 Q123.0 71.9 112.6 85.4 Q129.6 85.0 139.9 71.5Z"/><path d="M139.9 71.5 L118.1 82.6" fill="none" stroke-width="1"/><path d="M122.1 59.5 Q129.3 47.2 124.2 33.9 Q117.0 46.2 122.1 59.5Z"/><path d="M122.1 59.5 L123.8 39.0" fill="none" stroke-width="1"/><path d="M122.1 59.5 Q107.8 60.5 99.6 72.2 Q113.9 71.2 122.1 59.5Z"/><path d="M122.1 59.5 L104.1 69.6" fill="none" stroke-width="1"/><path d="M103.5 48.2 Q108.9 38.0 104.4 27.5 Q99.0 37.6 103.5 48.2Z"/><path d="M103.5 48.2 L104.2 31.6" fill="none" stroke-width="1"/><path d="M103.5 48.2 Q92.1 49.4 85.9 59.0 Q97.3 57.8 103.5 48.2Z"/><path d="M103.5 48.2 L89.5 56.8" fill="none" stroke-width="1"/><path d="M84.2 37.3 Q87.8 29.8 84.2 22.3 Q80.6 29.8 84.2 37.3Z"/><path d="M84.2 37.3 L84.2 25.3" fill="none" stroke-width="1"/><path d="M84.2 37.3 Q75.9 38.5 71.7 45.7 Q80.0 44.5 84.2 37.3Z"/><path d="M84.2 37.3 L74.2 44.1" fill="none" stroke-width="1"/><path d="M310 300 Q250 120 70 30" fill="none" stroke-width="2.6"/><circle cx="70.0" cy="30.0" r="4" /></g></svg>`;
 
@@ -2668,6 +2852,7 @@ function renderSp(m, id) {
       <figure>${d ? `<a href="#/danger/${d.id}" aria-label="${esc(d.name)}">${photoBox(d, '', true)}</a>` : x && SP(x.id) ? `<a href="#/species/${x.id}" aria-label="${esc(x.name)}">${photoBox(x, '', true)}</a>` : x ? photoBox(Object.assign({}, x, { name: l.name }), '', true) : '<div class="ew-ph" role="img" aria-label="No photo"></div>'}<figcaption><b>${esc(l.name)}</b>${l.sci ? `<br><i>${esc(l.sci)}</i>` : ''}${x && !d && SP(x.id) ? `<br><a href="#/species/${x.id}">In this guide: ${esc(x.name)}</a>` : ''}${x ? refLinks(x, 'ew-refs-s') : ''}</figcaption></figure>
       <p class="tell"><b>How to tell them apart:</b> ${esc(l.tell)}${d ? ` <a href="#/danger/${d.id}">More about ${esc(d.name.toLowerCase())}</a>.` : ''}</p></div>`; }).join('') : '<p>The sources name no dangerous look-alike. Still check every feature above.</p>'}</section>
   ${cookSection(p)}
+  ${storeSection(p)}
   <section class="ew-sec"><h2>Harvest and the law</h2><p>${esc(p.harvest)}</p><p class="ew-note">See <a href="#/safety">Safety and ethics</a> for permission, sustainable harvest and where not to forage.</p></section>
   <section class="ew-sec"><h2>Sources</h2><ul class="ew-src">${p.sources.map(srcLine).join('')}</ul><p class="ew-note">The difficulty rating is this guide’s own, based on the look-alikes the sources name.</p></section>
   </div>`;
@@ -3397,6 +3582,8 @@ const EW_LEVELS = [
     { q: 'A verpa’s cap is...', a: 'Free from the stem all the way down, like a thimble', w: ['Joined to the stem along its whole length', 'Filled with white flesh', 'Hidden under the soil'], why: 'Michigan DNR says to treat false morels, including verpas, as poisonous.', link: 'morels' },
     { q: 'Which plants in this guide can give you a rash just by touch?', a: 'Poison ivy and poison sumac', w: ['Wild carrot and dandelion', 'Blueberry and huckleberry', 'Cattail and arrowhead'], why: 'Both are rated irritant. Wild parsnip and giant hogweed also harm by touch, when sap on the skin meets sunlight.', link: 'poison-sumac' },
     { q: 'How do you tell wild parsnip from Queen Anne’s lace?', a: 'Wild parsnip has yellow flowers and blooms earlier in summer', w: ['Wild parsnip has white flowers with a purple center', 'Wild parsnip has no leaves', 'They cannot be told apart'], why: 'Its sap on skin, followed by sunlight, causes burn-like blisters.', link: 'wild-parsnip' },
+    { q: 'How do muscadine grape tendrils differ from moonseed?', a: 'Muscadines have simple tendrils; moonseed has none', w: ['Moonseed has forked tendrils', 'Both have simple tendrils', 'Neither climbs'], why: 'Moonseed is poisonous and has a single crescent-shaped seed in each berry. Cut a berry open before eating.', link: 'muscadine' },
+    { q: 'Which part of yaupon holly does NC State list as poisonous?', a: 'The red berries', w: ['The young leaves', 'The bark', 'Nothing at all'], why: 'The young leaves are dried for a caffeinated tea, but the fruit causes nausea, vomiting and diarrhea.', link: 'yaupon' },
     { q: 'What color is the spore print of the green-spored lepiota?', a: 'Green', w: ['Black', 'White', 'Brown'], why: 'Its young buttons can look like grocery store mushrooms; shaggy mane has black spores.', link: 'green-spored-lepiota' }
   ] }
 ];
