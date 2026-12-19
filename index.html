@@ -248,6 +248,7 @@ textarea.ew-input{resize:vertical}
 .ew-months i.on{background:var(--fern-dk);color:#fff;border-color:var(--fern-dk);font-weight:700}
 html[data-theme="dark"] .ew-months i.on{color:#13200f}
 .ew-months.approx i.on{background:var(--fern-mid);border-color:var(--fern-mid)}
+html:not([data-theme="dark"]) .ew-months.approx i.on{color:#13200f}
 .ew-noeat{border-left:5px solid var(--berry)}
 .ew-prep{border-left:5px solid var(--warn)}
 .ew-la{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px;border:1px solid var(--border);border-radius:var(--r);padding:12px;margin:0 0 12px;background:var(--paper)}
@@ -328,6 +329,7 @@ footer.ew-foot a{color:var(--ink2)}
     <button type="button" class="ew-tab" data-v="calendar" onclick="nav('#/calendar')">Calendar</button>
     <button type="button" class="ew-tab" data-v="safety" onclick="nav('#/safety')">Safety and ethics</button>
     <button type="button" class="ew-tab" data-v="finds" onclick="nav('#/finds')">My finds</button>
+    <button type="button" class="ew-tab" data-v="quiz" onclick="nav('#/quiz')">Quiz</button>
   </nav>
   <div class="ew-acts">
     <button type="button" class="ew-ibtn" onclick="ewThemeCycle()" title="Theme: Auto, Dark or Light" aria-label="Change theme"><span class="ew-theme-i">🖥️</span></button>
@@ -346,6 +348,7 @@ footer.ew-foot a{color:var(--ink2)}
 <div id="ew-more" class="ew-sheet-wrap" onclick="if(event.target===this)ewMore(false)"><div class="ew-sheet" role="dialog" aria-label="More"><div class="ew-sheet-grab"></div>
   <button type="button" onclick="ewMore(false);nav('#/identify')"><span>🔎</span>What did I find?</button>
   <button type="button" onclick="ewMore(false);nav('#/finds')"><span>📓</span>My finds</button>
+  <button type="button" onclick="ewMore(false);nav('#/quiz')"><span>🏅</span>Quiz levels</button>
   <button type="button" onclick="ewMore(false);nav('#/safety')"><span>🛡️</span>Safety and ethics</button>
   <button type="button" onclick="ewMore(false);nav('#/sources')"><span>📚</span>Sources</button>
   <button type="button" onclick="ewMore(false);nav('#/help')"><span>❓</span>Help and FAQ</button>
@@ -353,7 +356,7 @@ footer.ew-foot a{color:var(--ink2)}
 </div></div>
 <script data-file="data/core.js">
 // One namespace for all data and settings. Data blocks below fill it.
-var EW = globalThis.EW = { version: '1.0.2', built: '2026-11-30' };
+var EW = globalThis.EW = { version: '1.1.0', built: '2026-12-19' };
 </script>
 <script data-file="data/sources.js">
 // Every fact in the species and danger data points to one or more of these. type: field-guide, extension, agency, recipe (cooking and preserving pages), poison.
@@ -502,6 +505,14 @@ EW.sources = [
   { id:'mdc-vcreeper', title:'Virginia Creeper', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/virginia-creeper', type:'field-guide' },
   { id:'mdc-poisonivy', title:'Poison Ivy', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/poison-ivy', type:'field-guide' },
   { id:'mdc-jimsonweed', title:'Common Jimsonweed', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/common-jimsonweed', type:'field-guide' },
+  { id:'uw-poisonivy', title:'Poison Ivy', publisher:'University of Wisconsin-Madison Extension (Pandian, Renz and Pearce)', url:'https://hort.extension.wisc.edu/articles/poison-ivy', type:'extension' },
+  { id:'ill-roast', title:'To Roast or Not to Roast', publisher:'University of Illinois Extension (Peggy Doty)', url:'https://extension.illinois.edu/news-releases/roast-or-not-roast', type:'extension' },
+  { id:'anses-datura', title:'Severe poisoning after consumption of toxic jimsonweed leaves from a vegetable patch', publisher:'ANSES (French Agency for Food, Environmental and Occupational Health and Safety)', url:'https://www.anses.fr/en/node/145354', type:'poison' },
+  { id:'nchfp-berryjam', title:'Berry Jams without Pectin', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/make-jam-jelly/jams/berry-jams-without-pectin/', type:'recipe' },
+  { id:'nchfp-strawjam', title:'Strawberry Jam with Powdered Pectin', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/make-jam-jelly/jams/strawberry-jam-pectin/', type:'recipe' },
+  { id:'nchfp-bluejam', title:'Blueberry-Spice Jam with Pectin', publisher:'National Center for Home Food Preservation (University of Georgia)', url:'https://nchfp.uga.edu/how/make-jam-jelly/jams/blueberry-spice-jam-with-pectin/', type:'recipe' },
+  { id:'ncsu-beech', title:'Fagus grandifolia', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/fagus-grandifolia', type:'extension' },
+  { id:'umn-wildfruits', title:'Minnesota’s Wild and Edible Fruits (FS-1133-A)', publisher:'University of Minnesota Extension (Hertz and Brown)', url:'https://conservancy.umn.edu/server/api/core/bitstreams/ff9feee6-de42-45c2-92ff-88bc8730b34c/content', type:'extension' },
   { id:'mdc-buckeye', title:'Ohio Buckeye', publisher:'Missouri Department of Conservation Field Guide', url:'https://mdc.mo.gov/discover-nature/field-guide/ohio-buckeye', type:'field-guide' },
   { id:'osu-buckeye', title:'Buckeyes are toxic', publisher:'Ohio State University School of Environment and Natural Resources', url:'https://senr.osu.edu/news/buckeyes-are-toxic-real-ducks-say-ohio-state-ag-experts-biggest-risk-may-be-football-field', type:'extension' },
   { id:'ncsu-yellowflag', title:'Iris pseudacorus', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/iris-pseudacorus/common-name/yellow-flag/', type:'extension' },
@@ -671,10 +682,10 @@ EW.species = [
   edible:[{part:'Ripe fruit', months:[6,7,8], use:'Fresh, pies, jams and preserves.'},
     {part:'Leaves', months:[], use:'Listed by Mississippi State Extension as edible (for drinks); details not given.'}],
   noeat:[], prep:null, cautions:['Thorns, scratches and chiggers.'],
-  look:[{d:null, name:'Black raspberry and dewberry', sci:'Rubus species', risk:'unrated', tell:'Close relatives; brambles hybridize and are hard to tell apart even for botanists. The source does not list any as poisonous.', src:'mdc-blackberry'}],
+  look:[{d:null, name:'Black raspberry and dewberry', sci:'Rubus species', risk:'unrated', tell:'Close relatives; brambles hybridize and are hard to tell apart even for botanists. The source does not list any as poisonous.', src:'mdc-blackberry'},{d:'poison-ivy', name:'Poison ivy', sci:'Toxicodendron radicans', risk:'irritant', contact:true, tell:'Grows in the same thickets and also has leaves of 3, but no thorns: blackberry has 3 or more leaflets and spiny stems. Its harm is from touching it, so watch where you reach while picking.', src:'uw-poisonivy'}],
   harvest:'Common. Get permission on private land, and take no more than a third of a patch.',
   cook:{steps:['Wash and crush fully ripe berries.','Measure the crushed berries into a kettle and bring to a boil over high heat, stirring constantly, as the recipe directs.','Process in a boiling water canner: 5 minutes for half-pints or pints at up to 1,000 ft; longer at higher altitude.'], src:'ncsu-blackberries', links:['ncsu-blackberries']},
-  photo:{wiki:'Rubus allegheniensis', inat:'Rubus allegheniensis'}, sources:['mdc-blackberry','msu-intro','ncsu-blackberries']
+  photo:{wiki:'Rubus allegheniensis', inat:'Rubus allegheniensis'}, sources:['mdc-blackberry','msu-intro','ncsu-blackberries','uw-poisonivy']
 },
 {
   id:'red-mulberry', name:'Red mulberry', aka:['Mulberry'], sci:'Morus rubra', family:'Moraceae (mulberry family)',
@@ -705,7 +716,7 @@ EW.species = [
   photo:{wiki:'Asimina triloba', inat:'Asimina triloba'}, sources:['mdc-pawpaw','msu-intro','mdc-wildedibles','kysu-pawpaw']
 },
 {
-  id:'elderberry', name:'Elderberry', aka:['American black elderberry','Common elderberry'], sci:'Sambucus canadensis', family:'Adoxaceae (moschatel family)',
+  id:'elderberry', name:'Elderberry', aka:['American black elderberry','Common elderberry'], sci:'Sambucus canadensis (also treated as Sambucus nigra subsp. canadensis)', family:'Viburnaceae (moschatel family; formerly Adoxaceae)',
   group:'fruits', kind:'plant', diff:'careful', status:'native', form:['shrub'], habitat:['wet','edges','open'],
   where:'Stream banks, pond edges, moist woods and edges, old fields and roadsides.',
   size:'Shrub 5 to 12 ft, often in thickets',
@@ -862,9 +873,10 @@ EW.species = [
   features:['Leaves of 3 toothed leaflets on hairy stalks','White flowers with 5 petals, April to May','Small red strawberries about ½ in across with seeds on the outside','Spreads by runners'],
   edible:[{part:'Ripe fruit', months:[6,7], use:'A choice wild edible, eaten fresh.'}],
   noeat:[], prep:null, cautions:[],
-  look:[{d:null, name:'Indian strawberry (mock strawberry)', sci:'Duchesnea indica', risk:'unrated', tell:'Yellow flowers instead of white, and fruit that is dry and tasteless. The source does not say whether it is edible.', src:'mdc-indianstrawberry'}],
+  look:[{d:null, name:'Indian strawberry (mock strawberry)', sci:'Duchesnea indica', risk:'unrated', tell:'Yellow flowers instead of white, and fruit that is dry and tasteless. The source does not say whether it is edible.', src:'mdc-indianstrawberry'},{d:'poison-ivy', name:'Poison ivy', sci:'Toxicodendron radicans', risk:'irritant', contact:true, tell:'Young poison ivy also has 3 leaflets, but its middle leaflet has a longer stalk; all 3 strawberry leaflets have no stalks. Its harm is from touching it.', src:'uw-poisonivy'}],
   harvest:'Native; leave plenty for wildlife and take no more than a third.',
-  photo:{wiki:'Fragaria virginiana', inat:'Fragaria virginiana'}, sources:['mdc-strawberry','mdc-indianstrawberry','msu-intro']
+  cook:{steps:['Sort and wash fully ripe berries, remove the stems and caps, and crush them.','Measure 5½ cups crushed berries into a kettle, stir in 1 package powdered pectin, and bring quickly to a full boil with bubbles over the whole surface, stirring constantly.','Add 8 cups sugar, return to a full bubbling boil, and boil hard 1 minute, stirring constantly. Remove from heat and skim.','Fill hot jars, leaving ¼ inch headspace, and process in a boiling-water canner for the time the source gives. Wild berries are small, so it takes a lot of picking to make a batch.'], src:'nchfp-strawjam', links:['nchfp-strawjam']},
+  photo:{wiki:'Fragaria virginiana', inat:'Fragaria virginiana'}, sources:['mdc-strawberry','mdc-indianstrawberry','msu-intro','uw-poisonivy','nchfp-strawjam']
 },
 {
   id:'black-raspberry', name:'Black raspberry', aka:['Blackcap'], sci:'Rubus occidentalis', family:'Rosaceae (rose family)',
@@ -874,10 +886,11 @@ EW.species = [
   features:['First-year canes with a whitish coating that rubs off','Leaves of 3 or 5 leaflets, densely white underneath','Hooked prickles on the canes','Purple-black fruit with a hollow center that comes off the stem as a cap'],
   edible:[{part:'Ripe fruit', months:[6,7], use:'Fresh, juice, jam, pie and wine.'}],
   noeat:[], prep:null, cautions:['Thorny canes.'],
-  look:[{d:null, name:'Blackberries', sci:'Rubus species', risk:'unrated', tell:'Blackberry fruit stays solid on its core when picked; black raspberry comes off as a hollow cap.', src:'mdc-blackraspberry'},
+  look:[{d:null, name:'Blackberries', sci:'Rubus species', risk:'unrated', tell:'Blackberry fruit stays solid on its core when picked; black raspberry comes off as a hollow cap.', src:'mdc-blackraspberry'},{d:'poison-ivy', name:'Poison ivy', sci:'Toxicodendron radicans', risk:'irritant', contact:true, tell:'Also has leaves of 3 and grows along the same edges, but has no prickles: raspberries have 3 or more leaflets and spiny stems. Its harm is from touching it.', src:'uw-poisonivy'},
     {d:null, name:'Wineberry', sci:'Rubus phoenicolasius', risk:'unrated', tell:'Slender straight prickles, red-purple sticky hairs and orange-red fruit.', src:'mdc-blackraspberry'}],
   harvest:'Native and common. Take no more than a third of a patch.',
-  photo:{wiki:'Rubus occidentalis', inat:'Rubus occidentalis'}, sources:['mdc-blackraspberry','msu-intro']
+  cook:{steps:['Wash the berries, then crush them. For seedless jam, heat the crushed berries until soft and press them through a sieve or food mill.','Combine 9 cups crushed berries with 6 cups sugar and bring slowly to a boil, stirring until the sugar dissolves.','Cook rapidly to or almost to the jellying point (less for a soft jam), stirring often as it thickens so it does not stick.','Fill hot, sterile jars, leaving ¼ inch headspace, and process in a boiling-water canner for the time the source gives for your altitude.'], src:'nchfp-berryjam', links:['nchfp-berryjam']},
+  photo:{wiki:'Rubus occidentalis', inat:'Rubus occidentalis'}, sources:['mdc-blackraspberry','msu-intro','uw-poisonivy','nchfp-berryjam']
 },
 {
   id:'persimmon', name:'American persimmon', aka:['Persimmon','Common persimmon'], sci:'Diospyros virginiana', family:'Ebenaceae (ebony family)',
@@ -908,7 +921,7 @@ EW.species = [
   photo:{wiki:'Amelanchier arborea', inat:'Amelanchier arborea'}, sources:['mdc-serviceberry']
 },
 {
-  id:'chicken-of-the-woods', name:'Chicken of the woods', aka:['Sulfur shelf','Chicken mushroom'], sci:'Laetiporus sulphureus', family:'Polyporaceae',
+  id:'chicken-of-the-woods', name:'Chicken of the woods', aka:['Sulfur shelf','Chicken mushroom'], sci:'Laetiporus sulphureus', family:'Laetiporaceae (formerly placed in Polyporaceae)',
   group:'mushrooms', kind:'mushroom', diff:'careful', status:'native', habitat:['woods'],
   where:'In overlapping clusters on dead or dying hardwood trees, stumps and logs; sometimes on living trees.',
   size:'Each shelf 2 to 12 in wide; clusters of up to 50',
@@ -1066,7 +1079,7 @@ EW.species = [
   photo:{wiki:'Passiflora incarnata', inat:'Passiflora incarnata'}, sources:['mdc-maypop','msu-intro']
 },
 {
-  id:'hen-of-the-woods', name:'Hen of the woods', aka:['Maitake'], sci:'Grifola frondosa', family:'Meripilaceae',
+  id:'hen-of-the-woods', name:'Hen of the woods', aka:['Maitake'], sci:'Grifola frondosa', family:'Grifolaceae (formerly placed in Meripilaceae)',
   group:'mushrooms', kind:'mushroom', diff:'careful', status:'native', habitat:['woods'],
   where:'On the ground at the base of oak trees or stumps in mature hardwood forests, often returning year after year.',
   size:'Clusters up to 3 ft wide, often 5 to 10 lb',
@@ -1081,7 +1094,7 @@ EW.species = [
   photo:{wiki:'Grifola frondosa', inat:'Grifola frondosa'}, sources:['mdc-hen','msu-intro']
 },
 {
-  id:'daylily', name:'Orange daylily', aka:['Tawny daylily'], sci:'Hemerocallis fulva', family:'Liliaceae (lily family), as listed by the source',
+  id:'daylily', name:'Orange daylily', aka:['Tawny daylily'], sci:'Hemerocallis fulva', family:'Asphodelaceae (daylily subfamily; the source lists Liliaceae)',
   group:'flowers', kind:'plant', diff:'beginner', status:'introduced', form:['herb'], habitat:['disturbed','open'],
   where:'Roadsides, ditches, stream banks, old homesites and cemeteries, in dense clumps.',
   size:'Flower stalks to about 3 ft',
@@ -1170,7 +1183,8 @@ EW.species = [
   noeat:[], prep:null, cautions:[],
   look:[{d:null, name:'Black huckleberry', sci:'Gaylussacia baccata', risk:'unrated', tell:'Tiny yellow resin dots on the leaf undersides and leathery fruit with 10 small nutlets. Rare in places: it is critically imperiled in Missouri.', src:'mdc-blueberry'}],
   harvest:'Native; berries ripen over a long season. Take a share.',
-  photo:{wiki:'Vaccinium pallidum', inat:'Vaccinium pallidum'}, sources:['mdc-blueberry']
+  cook:{steps:['Wash 2½ pints ripe blueberries and crush them thoroughly, one layer at a time, in a saucepan.','Add 1 tablespoon lemon juice, ½ teaspoon nutmeg or cinnamon and ¾ cup water. Stir in 1 box powdered pectin and bring to a full rolling boil over high heat, stirring often.','Add 5½ cups sugar, return to a full rolling boil, and boil hard 1 minute, stirring constantly. Remove from heat and skim off the foam.','Fill sterile jars, leaving ¼ inch headspace, and process in a boiling-water canner for the time the source gives.'], src:'nchfp-bluejam', links:['nchfp-bluejam']},
+  photo:{wiki:'Vaccinium pallidum', inat:'Vaccinium pallidum'}, sources:['mdc-blueberry','nchfp-bluejam']
 },
 {
   id:'henbit', name:'Henbit', aka:['Henbit dead-nettle'], sci:'Lamium amplexicaule', family:'Lamiaceae (mint family)',
@@ -1252,11 +1266,11 @@ EW.species = [
   where:'Moist woods, lower slopes and ravines, mostly in the eastern part of the region.',
   size:'Tree up to 80 ft',
   features:['Smooth, light gray bark that stays smooth with age','Long, slender, cigar-shaped buds','Thin, papery, coarsely toothed leaves; young trees keep dead leaves through winter','Small prickly husks holding the nuts'],
-  edible:[{part:'Nuts', months:[], use:'Edible; found inside the prickly husk.'}],
+  edible:[{part:'Nuts', months:[9,10], use:'Edible; found inside the prickly husk.'}],
   noeat:[], prep:'Remove the prickly husk.', cautions:[],
   look:[],
   harvest:'Not abundant in Missouri, and beech bark disease is affecting eastern forests. Many animals eat the nuts.',
-  photo:{wiki:'Fagus grandifolia', inat:'Fagus grandifolia'}, sources:['mdc-beech']
+  photo:{wiki:'Fagus grandifolia', inat:'Fagus grandifolia'}, sources:['mdc-beech','ncsu-beech']
 },
 {
   id:'pecan', name:'Pecan', aka:['Wild pecan'], sci:'Carya illinoinensis', family:'Juglandaceae (walnut family)',
@@ -1281,7 +1295,8 @@ EW.species = [
   noeat:[], prep:null, cautions:['Prickly canes.'],
   look:[],
   harvest:'Invasive: it forms thickets that crowd out native plants. Pick freely, and do not plant it.',
-  photo:{wiki:'Rubus phoenicolasius', inat:'Rubus phoenicolasius'}, sources:['umd-wineberry','mdc-blackraspberry']
+  cook:{steps:['Wash the berries, then crush them. For seedless jam, heat the crushed berries until soft and press them through a sieve or food mill.','Combine 9 cups crushed berries with 6 cups sugar and bring slowly to a boil, stirring until the sugar dissolves.','Cook rapidly to or almost to the jellying point (less for a soft jam), stirring often as it thickens so it does not stick.','Fill hot, sterile jars, leaving ¼ inch headspace, and process in a boiling-water canner for the time the source gives for your altitude.'], src:'nchfp-berryjam', links:['nchfp-berryjam']},
+  photo:{wiki:'Rubus phoenicolasius', inat:'Rubus phoenicolasius'}, sources:['umd-wineberry','mdc-blackraspberry','nchfp-berryjam']
 },
 {
   id:'dewberry', name:'Dewberry', aka:['Northern dewberry'], sci:'Rubus flagellaris', family:'Rosaceae (rose family)',
@@ -1293,7 +1308,8 @@ EW.species = [
   noeat:[], prep:null, cautions:['Curved prickles.'],
   look:[{d:null, name:'Blackberry', sci:'Rubus allegheniensis', risk:'unrated', tell:'Blackberry is bushier, with taller, upright canes.', src:'mdc-dewberry'}],
   harvest:'Native; many birds and mammals eat the fruit. Take no more than a third.',
-  photo:{wiki:'Rubus flagellaris', inat:'Rubus flagellaris'}, sources:['mdc-dewberry','msu-intro','ohio-seasonal']
+  cook:{steps:['Wash the berries, then crush them. For seedless jam, heat the crushed berries until soft and press them through a sieve or food mill.','Combine 9 cups crushed berries with 6 cups sugar and bring slowly to a boil, stirring until the sugar dissolves.','Cook rapidly to or almost to the jellying point (less for a soft jam), stirring often as it thickens so it does not stick.','Fill hot, sterile jars, leaving ¼ inch headspace, and process in a boiling-water canner for the time the source gives for your altitude.'], src:'nchfp-berryjam', links:['nchfp-berryjam']},
+  photo:{wiki:'Rubus flagellaris', inat:'Rubus flagellaris'}, sources:['mdc-dewberry','msu-intro','ohio-seasonal','nchfp-berryjam']
 },
 {
   id:'amaranth', name:'Amaranth', aka:['Redroot pigweed','Common amaranth','Pigweed'], sci:'Amaranthus retroflexus', family:'Amaranthaceae (amaranth family)',
@@ -1419,7 +1435,7 @@ EW.species = [
   photo:{wiki:'Ribes aureum', inat:'Ribes aureum'}, sources:['mdc-goldencurrant']
 },
 {
-  id:'black-haw', name:'Black haw', aka:['Blackhaw viburnum'], sci:'Viburnum prunifolium', family:'Adoxaceae (moschatel family)',
+  id:'black-haw', name:'Black haw', aka:['Blackhaw viburnum'], sci:'Viburnum prunifolium', family:'Viburnaceae (moschatel family; formerly Adoxaceae)',
   group:'fruits', kind:'plant', diff:'beginner', status:'native', form:['tree','shrub'], habitat:['woods','edges'],
   where:'Rocky woods, stream banks, fence rows, roadsides and dry hillsides.',
   size:'Shrub or small tree up to about 30 ft',
@@ -1443,7 +1459,7 @@ EW.species = [
   photo:{wiki:'Rhus copallinum', inat:'Rhus copallinum'}, sources:['mdc-wingedsumac','unh-poisonsumac']
 },
 {
-  id:'spring-beauty', name:'Spring beauty', aka:['Virginia spring beauty','Fairy spud'], sci:'Claytonia virginica', family:'Portulacaceae (purslane family), as listed by the source',
+  id:'spring-beauty', name:'Spring beauty', aka:['Virginia spring beauty','Fairy spud'], sci:'Claytonia virginica', family:'Montiaceae (miner’s lettuce family; the source lists Portulacaceae)',
   group:'roots', kind:'plant', diff:'beginner', status:'native', form:['herb'], habitat:['woods','open'],
   where:'Open woods, fields, valleys and lawns, often in abundance.',
   size:'About 5 in in flower',
@@ -1664,18 +1680,18 @@ EW.species = [
   photo:{wiki:'Gaylussacia baccata', inat:'Gaylussacia baccata'}, sources:['ncsu-huckleberry','mdc-blueberry']
 },
 {
-  id:'highbush-cranberry', name:'Highbush cranberry', aka:['American cranberrybush'], sci:'Viburnum opulus var. americanum', family:'Adoxaceae (moschatel family)',
+  id:'highbush-cranberry', name:'Highbush cranberry', aka:['American cranberrybush'], sci:'Viburnum opulus var. americanum', family:'Viburnaceae (moschatel family; formerly Adoxaceae)',
   group:'fruits', kind:'plant', diff:'beginner', status:'native', form:['shrub'], habitat:['wet','woods','edges'],
   where:'Swampy woods, bogs, lake edges, thickets, slopes and moist low places, from New Brunswick to British Columbia, south to New York and the Great Lakes.',
   size:'Large shrub over 7 ft',
   features:['A large, leggy shrub','White flowers in spring','Red fruit','Orange-red fall color'],
-  edible:[{part:'Berries', months:[], use:'Eaten straight off the plant or made into jams and jellies.'}],
+  edible:[{part:'Berries', months:[9], approx:true, use:'Eaten straight off the plant or made into jams and jellies.'}],
   noeat:[], prep:null,
   cautions:[],
   look:[],
   harvest:'Native.',
   cook:{steps:['Simmer the berries about 3 minutes and crush with a potato masher.','Process sweet spreads that will be stored at room temperature in a water-bath canner, in sterile jars; paraffin seals are no longer recommended.'], src:'ndsu-wildjelly', links:['ndsu-wildjelly']},
-  photo:{wiki:'Viburnum trilobum', inat:'Viburnum opulus americanum'}, sources:['ndsu-cranberrybush','ndsu-wildjelly']
+  photo:{wiki:'Viburnum trilobum', inat:'Viburnum opulus americanum'}, sources:['ndsu-cranberrybush','ndsu-wildjelly','umn-wildfruits']
 },
 {
   id:'common-mallow', name:'Common mallow', aka:['Cheeseweed','Cheese plant','Buttonweed','Dwarf mallow'], sci:'Malva neglecta', family:'Malvaceae (mallow family)',
@@ -1750,16 +1766,16 @@ EW.species = [
 },
 {
   id:'allegheny-chinkapin', name:'Allegheny chinkapin', aka:['Chinquapin'], sci:'Castanea pumila', family:'Fagaceae (beech family)',
-  group:'nuts', kind:'plant', diff:'beginner', status:'native', form:['tree','shrub'], habitat:['woods','edges'],
+  group:'nuts', kind:'plant', diff:'careful', status:'native', form:['tree','shrub'], habitat:['woods','edges'],
   where:'Native to North America; forms dense thickets in bright sun.',
   size:'Large shrub or small tree up to 25 ft',
   features:['Oblong leaves 3 to 6 in long, coarsely toothed, fuzzy and paler underneath','Pale yellow catkins 4 to 6 in long in late spring','Spiny burs each holding a single shiny, chestnut-brown nut','Reddish-brown twigs, often with gray fuzz'],
   edible:[{part:'Nuts', months:[9,10,11], approx:true, use:'Edible and quite sweet when mature in fall.'}],
   noeat:[], prep:null,
   cautions:['Handle the burs with care: they are covered with sharp spines.'],
-  look:[],
+  look:[{d:'ohio-buckeye', name:'Ohio buckeye (and horse chestnut)', sci:'Aesculus glabra', risk:'toxic', tell:'Buckeyes have palm-shaped compound leaves set opposite on the twig and a husk with blunt spines around 1 to 3 large, shiny seeds; chinkapins have simple, toothed leaves set alternately. Do not eat a nut unless you have identified the tree.', src:'ill-roast'}],
   harvest:'Native.',
-  photo:{wiki:'Castanea pumila', inat:'Castanea pumila'}, sources:['vt-chinkapin']
+  photo:{wiki:'Castanea pumila', inat:'Castanea pumila'}, sources:['vt-chinkapin','ill-roast','mdc-buckeye']
 },
 {
   id:'wild-rice', name:'Wild rice', aka:['Northern wild rice'], sci:'Zizania palustris', family:'Poaceae (grass family)',
@@ -1819,7 +1835,7 @@ EW.species = [
   photo:{wiki:'Pycnanthemum tenuifolium', inat:'Pycnanthemum tenuifolium'}, sources:['mdc-mountainmint']
 },
 {
-  id:'honey-locust', name:'Honey locust', aka:[], sci:'Gleditsia triacanthos', family:'Fabaceae (bean family)',
+  id:'honey-locust', name:'Honey locust', aka:[], sci:'Gleditsia triacanthos', family:'Fabaceae (pea family)',
   group:'fruits', kind:'plant', diff:'careful', status:'native', form:['tree'], habitat:['woods','open','edges'],
   where:'Bottomlands along streams, upland slopes, and open or wooded pastures.',
   size:'Tree up to 60 ft',
@@ -2011,7 +2027,7 @@ EW.dangers = [
   mistaken:['chanterelles'], photo:{wiki:'Omphalotus illudens', inat:'Omphalotus illudens'}, sources:['mdc-jackolantern']
 },
 {
-  id:'black-locust', name:'Black locust', sci:'Robinia pseudoacacia', family:'Fabaceae (bean family)', kind:'plant', risk:'toxic', status:'native',
+  id:'black-locust', name:'Black locust', sci:'Robinia pseudoacacia', family:'Fabaceae (pea family)', kind:'plant', risk:'toxic', status:'native',
   features:['A pair of small spines where each leaf attaches to the twig','Feather-compound leaves with 7 to 19 leaflets ½ to 2 in long','Fragrant white flowers in hanging clusters, May to June, each with a yellow blotch on the top petal','Flat, reddish-brown pods that split along both sides and often stay on the tree through winter'],
   where:'Dry or rocky upland woods, stream banks, pastures, thickets and disturbed sites. A common tree up to 70 ft.',
   harm:'All parts of the tree are considered toxic.',
@@ -2031,24 +2047,24 @@ EW.dangers = [
   features:['Compound leaves with 3 leaflets: “leaves of 3, let it be”','The middle leaflet has a longer stalk than the side leaflets, which have uneven sides','Waxy, white berries (not fuzzy) in grapelike clusters','A woody vine that climbs by aerial rootlets, or a shrub'],
   where:'Floodplain and upland forests, stream banks, thickets, fence rows, roadsides and railroads.',
   harm:'Its oil, a urushiol, causes an itchy, blistering rash in many people. Smoke from burning it carries the oil and can cause severe rashes. The plant is poisonous.',
-  confusion:'Virginia creeper usually has 5 leaflets and blue berries. Box elder’s leaves are opposite, not alternate. Fragrant sumac’s end leaflet has no distinct stalk, and its berries are reddish and fuzzy.',
-  mistaken:[], photo:{wiki:'Toxicodendron radicans', inat:'Toxicodendron radicans'}, sources:['mdc-poisonivy']
+  confusion:'Virginia creeper usually has 5 leaflets and blue berries. Box elder’s leaves are opposite, not alternate. Fragrant sumac’s end leaflet has no distinct stalk, and its berries are reddish and fuzzy. Pickers meet it in berry patches: blackberries and raspberries have 3 or more leaflets and spiny stems, and wild strawberry’s 3 leaflets have no stalks (University of Wisconsin-Madison Extension).',
+  mistaken:['blackberry','black-raspberry','wild-strawberry'], photo:{wiki:'Toxicodendron radicans', inat:'Toxicodendron radicans'}, sources:['mdc-poisonivy','uw-poisonivy']
 },
 {
   id:'jimsonweed', name:'Common jimsonweed', sci:'Datura stramonium', family:'Solanaceae (nightshade family)', kind:'plant', risk:'deadly', status:'introduced',
   features:['A tall, branching plant, often with purple stems and a strong, unpleasant smell','Deeply lobed, toothed leaves up to about 4 in long','Funnel-shaped, pleated white to purple flowers up to 5 in long with 5 sharp points, opening in the evening, May to October','An egg-shaped, spiny capsule up to 2 in long that splits into 4 parts full of flat black seeds'],
   where:'Stream and river banks, railroads, roadsides and open, disturbed ground.',
   harm:'Poisonous, causing hallucinations and death. The seeds are especially toxic, and even a slight overdose can kill a person.',
-  confusion:'Hairy jimsonweed (Datura wrightii) is also poisonous; its leaves and stems are distinctly hairy. Do not eat any part of any Datura.',
-  mistaken:[], photo:{wiki:'Datura stramonium', inat:'Datura stramonium'}, sources:['mdc-jimsonweed']
+  confusion:'Hairy jimsonweed (Datura wrightii) is also poisonous; its leaves and stems are distinctly hairy. Do not eat any part of any Datura. It turns up in gardens as well as the wild: in 2020 four people in France were badly poisoned after cooking jimsonweed leaves they had mistaken for New Zealand spinach in their vegetable patch (ANSES).',
+  mistaken:[], photo:{wiki:'Datura stramonium', inat:'Datura stramonium'}, sources:['mdc-jimsonweed','anses-datura']
 },
 {
   id:'ohio-buckeye', name:'Ohio buckeye', sci:'Aesculus glabra', family:'Sapindaceae (soapberry family)', kind:'plant', risk:'toxic', status:'native',
   features:['Opposite, palm-shaped compound leaves, usually with 7 leaflets','Greenish-yellow flowers, April to May','A round husk roughened by blunt spines','Usually 3 shiny brown seeds (buckeyes) inside','Older bark smells foul'],
   where:'Rich or rocky woods of valleys and ravines, on gentle or steep slopes.',
   harm:'The nuts, leaves and sprouts contain toxic glycosides. The USDA warns that Ohio buckeye is highly toxic when taken internally. Do not eat the nuts.',
-  confusion:'Red buckeye (Aesculus pavia) has red flowers, usually 5 leaflets and smooth husks. Neither is an edible nut.',
-  mistaken:[], photo:{wiki:'Aesculus glabra', inat:'Aesculus glabra'}, sources:['mdc-buckeye','osu-buckeye']
+  confusion:'Red buckeye (Aesculus pavia) has red flowers, usually 5 leaflets and smooth husks. Neither is an edible nut. Buckeyes and horse chestnuts are mistaken for edible chestnuts: chestnuts and chinkapins have simple, toothed leaves set alternately, while buckeyes have palm-shaped compound leaves set opposite. If you did not plant the tree, have it identified before eating the nuts (University of Illinois Extension).',
+  mistaken:['allegheny-chinkapin'], photo:{wiki:'Aesculus glabra', inat:'Aesculus glabra'}, sources:['mdc-buckeye','osu-buckeye','ill-roast']
 },
 {
   id:'yellow-flag-iris', name:'Yellow flag iris', sci:'Iris pseudacorus', family:'Iridaceae (iris family)', kind:'plant', risk:'toxic', status:'invasive',
@@ -2418,6 +2434,7 @@ function renderHome(m) {
   <section class="ew-sec ew-grid2" style="background:none;border:0;box-shadow:none;padding:0">
     <div class="ew-sec"><h3>📅 Seasonal calendar</h3><p>What to look for each month, part by part.</p><button class="btn" type="button" onclick="nav('#/calendar')">Open the calendar</button></div>
     <div class="ew-sec"><h3>📓 My finds</h3><p>Keep a private log of where and when you found each plant, with an identification checklist. Saved only in this browser.</p><button class="btn" type="button" onclick="nav('#/finds')">Open my finds</button></div>
+    <div class="ew-sec"><h3>🏅 Quiz levels</h3><p>Test yourself on edibles, look-alikes, seasons and the plants to know first. Earn medals and titles as you go.</p><button class="btn" type="button" onclick="nav('#/quiz')">Start the quiz</button></div>
   </section>
   ${ewFamily('h3')}
   </div>`;
@@ -2618,9 +2635,10 @@ function ewFamily(h) {
   return '<section class="ew-sec"><' + h + '>More from beneathtrees.org</' + h + '>' +
     '<p><a href="https://beneathtrees.org/Microscopy_Guide/" target="_blank" rel="noopener"><b>Microscopic Life Field Guide &#8599;</b></a>: Tiny animals, protists and algae in pond water, moss and soil</p>' +
     '<p><a href="https://beneathtrees.org/Microscope_DB/" target="_blank" rel="noopener"><b>MicroscopeDB &#8599;</b></a>: Microscope makers, models and specifications</p>' +
+    '<p><a href="https://beneathtrees.org/Freshwater_Handbook/" target="_blank" rel="noopener"><b>The Freshwater Handbook &#8599;</b></a>: Freshwater aquariums from setup to troubleshooting</p>' +
     '<p><a href="https://beneathtrees.org/Living_Water/" target="_blank" rel="noopener"><b>Living Water &#8599;</b></a>: Walstad-style planted aquariums</p>' +
     '<p><a href="https://beneathtrees.org/The_Shrimp_Shelf/" target="_blank" rel="noopener"><b>The Shrimp Shelf &#8599;</b></a>: Keeping and breeding freshwater shrimp</p>' +
-    '<p><a href="https://beneathtrees.org/Houseplant_Guide/" target="_blank" rel="noopener"><b>Houseplant Guide &#8599;</b></a>: Sourced care for 100 houseplants</p>' +
+    '<p><a href="https://beneathtrees.org/Houseplant_Guide/" target="_blank" rel="noopener"><b>Houseplant Guide &#8599;</b></a>: Sourced care for more than 100 houseplants</p>' +
     '<p><a href="https://beneathtrees.org/" target="_blank" rel="noopener"><b>All guides at beneathtrees.org &#8599;</b></a></p></section>';
 }
 function renderHelp(m) {
@@ -2646,11 +2664,11 @@ function route() {
   const r = parseHash(), m = document.getElementById('main'); S.view = r.view; S.id = r.id;
   const go = { home: () => renderHome(m), species: () => r.id ? renderSp(m, r.id) : renderSpecies(m), danger: () => r.id ? renderDanger(m, r.id) : renderDangers(m),
     calendar: () => renderCalendar(m, Math.min(12, Math.max(0, parseInt(r.id, 10) || 0)), SEASON(r.id) ? r.id : null), safety: () => renderSafety(m), sources: () => renderSources(m), help: () => renderHelp(m),
-    finds: () => renderFinds(m, r.id, r.sub), identify: () => renderIdentify(m) };
+    finds: () => renderFinds(m, r.id, r.sub), identify: () => renderIdentify(m), quiz: () => renderQuiz(m) };
   (go[r.view] || go.home)();
-  const tab = { home: 'home', species: 'species', danger: 'danger', calendar: 'calendar', safety: 'safety', finds: 'finds', identify: 'identify' }[r.view] || '';
+  const tab = { home: 'home', species: 'species', danger: 'danger', calendar: 'calendar', safety: 'safety', finds: 'finds', identify: 'identify', quiz: 'quiz' }[r.view] || '';
   document.querySelectorAll('.ew-tab,#ew-bottom button').forEach(b => b.classList.toggle('on', b.dataset.v === tab));
-  const T = { species: r.id && SP(r.id) ? SP(r.id).name : 'Species', danger: r.id && DZ(r.id) ? DZ(r.id).name : 'Know these first', calendar: 'Calendar', safety: 'Safety and ethics', finds: 'My finds', sources: 'Sources', help: 'Help', identify: 'What did I find?' }[r.view];
+  const T = { species: r.id && SP(r.id) ? SP(r.id).name : 'Species', danger: r.id && DZ(r.id) ? DZ(r.id).name : 'Know these first', calendar: 'Calendar', safety: 'Safety and ethics', finds: 'My finds', sources: 'Sources', help: 'Help', identify: 'What did I find?', quiz: 'Quiz levels' }[r.view];
   document.title = (T ? T + ' · ' : '') + 'Edible Wild Plants';
   fillPhotos(m); window.scrollTo(0, 0); S.rendered = true;
 }
@@ -2677,6 +2695,581 @@ async function offlineSaveAll(btn) {
   toast(got < items.length ? `Saved ${got} of ${items.length}; the rest had no photo or could not be reached` : 'All photos saved');
 }
 function ewInit() { document.getElementById('ew-ver').textContent = EW.version; ewThemePaint(); window.addEventListener('hashchange', route); route(); offlineStart(); }
+</script>
+<style data-file="css/btkit.css">
+/* ══ BT KIT (V1.8): quiz levels, water test log, photo check ══ */
+.bt-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.bt-btn { margin:0.2rem 0.3rem 0.2rem 0; }
+.bt-btn-plain { background:none; border:1px solid var(--border); border-radius:8px; padding:0.4rem 0.7rem; font:inherit; font-size:0.8rem; color:var(--link); cursor:pointer; min-height:36px; }
+.bt-btn-plain:hover { background:var(--cerulean-pale); }
+.bt-qz, .bt-tl, .bt-pc { margin:1rem 0 1.5rem; color:var(--blue-deep); }
+.bt-qz-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; background:var(--white); border:1px solid var(--border); border-radius:12px; padding:0.9rem 1rem; margin-bottom:0.8rem; }
+.bt-qz-kicker { font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--mid-text); }
+.bt-qz-prog { font-family:'Lora',serif; font-size:1.1rem; font-weight:600; }
+.bt-qz-medals { display:flex; gap:0.25rem; color:var(--mid-text); }
+.bt-qz-titlepick, .bt-qz-name { display:block; font-size:0.82rem; margin-top:0.35rem; color:var(--mid-text); }
+.bt-qz-titlepick select, .bt-qz-name input { font:inherit; padding:0.3rem 0.5rem; border:1px solid var(--border); border-radius:6px; background:var(--white); color:var(--blue-deep); margin-left:0.3rem; }
+.bt-qz-note { font-size:0.82rem; color:var(--mid-text); margin-top:0.3rem; }
+.bt-qz-levels { display:grid; gap:0.55rem; }
+.bt-qz-level { display:flex; align-items:center; gap:0.75rem; background:var(--white); border:1px solid var(--border); border-radius:12px; padding:0.7rem 0.9rem; flex-wrap:wrap; }
+.bt-qz-level.locked { opacity:0.72; }
+.bt-qz-level.passed { border-color:rgba(74,138,106,0.45); }
+.bt-qz-lnum { width:2rem; height:2rem; border-radius:50%; background:var(--cerulean-pale); display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; }
+.bt-qz-lbody { flex:1; min-width:12rem; }
+.bt-qz-lname { font-weight:600; font-family:'Lora',serif; }
+.bt-qz-diff { font-family:'DM Sans',sans-serif; font-size:0.7rem; font-weight:600; padding:0.1rem 0.45rem; border-radius:20px; background:var(--cerulean-pale); color:var(--blue-deep); margin-left:0.3rem; vertical-align:middle; }
+.bt-qz-lmeta { font-size:0.8rem; color:var(--mid-text); margin-top:0.15rem; }
+.bt-qz-cert-box { background:var(--gold-pale); border:1px solid rgba(201,168,76,0.4); border-radius:12px; padding:0.9rem 1rem; margin-top:0.8rem; }
+.bt-qz-cert-box p { margin:0.3rem 0 0.5rem; font-size:0.88rem; }
+.bt-qz-foot { margin-top:0.8rem; }
+.bt-qz-top { display:flex; justify-content:space-between; gap:0.6rem; flex-wrap:wrap; font-size:0.8rem; color:var(--mid-text); margin-bottom:0.5rem; }
+.bt-qz-q { font-family:'Lora',serif; font-size:1.08rem; font-weight:600; margin:0.4rem 0 0.8rem; outline:none; }
+.bt-qz-opts { display:grid; gap:0.45rem; }
+.bt-qz-opt { text-align:left; font:inherit; font-size:0.9rem; padding:0.7rem 0.85rem; border-radius:10px; border:1px solid var(--border); background:var(--white); color:var(--blue-deep); cursor:pointer; min-height:44px; }
+.bt-qz-opt:hover:not([disabled]) { border-color:var(--cerulean); background:var(--cerulean-pale); }
+.bt-qz-opt.right { border-color:#2f7a52; background:rgba(74,138,106,0.14); }
+.bt-qz-opt.wrong { border-color:#b0413e; background:rgba(176,65,62,0.1); }
+.bt-qz-opt[disabled] { cursor:default; color:var(--blue-deep); }
+.bt-qz-why { margin-top:0.7rem; padding:0.7rem 0.85rem; border-radius:10px; font-size:0.88rem; background:var(--cerulean-pale); }
+.bt-qz-why a { color:var(--link); }
+.bt-qz-actions { margin-top:0.8rem; display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; }
+.bt-qz-result { text-align:center; background:var(--white); border:1px solid var(--border); border-radius:14px; padding:1.2rem; }
+.bt-qz-result .bt-qz-actions { justify-content:center; }
+.bt-qz-score { font-family:'Lora',serif; font-size:2rem; font-weight:700; }
+.bt-qz-missed { text-align:left; margin-top:1rem; }
+.bt-qz-miss { border-top:1px solid var(--border-soft); padding:0.55rem 0; font-size:0.86rem; }
+.bt-qz-mq { font-weight:600; }
+.bt-qz-cert { display:none; }
+.bt-cert { font-family:'Lora',serif; text-align:center; border:6px double #c9a84c; padding:2.5rem 2rem; color:#0a1828; background:#fff; }
+.bt-cert-app { font-family:'DM Sans',sans-serif; letter-spacing:0.12em; text-transform:uppercase; font-size:0.8rem; color:#2a5298; }
+.bt-cert-h { font-size:2rem; font-weight:700; margin:0.6rem 0 1rem; }
+.bt-cert-p { font-size:0.95rem; margin:0.4rem 0; }
+.bt-cert-name { font-size:1.8rem; font-style:italic; margin:0.5rem 0; }
+.bt-cert-title { font-size:1.3rem; font-weight:700; color:#8a6410; margin:0.4rem 0 1rem; }
+.bt-cert-medals { display:flex; justify-content:center; gap:1rem; margin:1rem 0; }
+.bt-cert-l { font-family:'DM Sans',sans-serif; font-size:0.7rem; }
+@media print {
+  body.bt-printing-cert > *:not(#bt-print-cert) { display:none !important; }
+  body.bt-printing-cert #bt-print-cert { display:block !important; }
+  body.bt-printing-cert { display:block !important; background:#fff !important; }
+}
+.bt-tl-pick { margin-bottom:0.6rem; }
+.bt-tl-form { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:0.9rem 1rem; }
+.bt-tl-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(7.5rem, 1fr)); gap:0.55rem; margin-bottom:0.7rem; }
+.bt-tl-grid label { display:flex; flex-direction:column; font-size:0.76rem; font-weight:600; color:var(--mid-text); gap:0.2rem; }
+.bt-tl-grid input { font:inherit; font-size:0.9rem; padding:0.45rem 0.5rem; border:1px solid var(--border); border-radius:6px; background:var(--sand); color:var(--blue-deep); min-height:40px; }
+.bt-tl-wide { grid-column:1 / -1; }
+.bt-unit { font-weight:400; }
+.bt-tl-msg { font-size:0.82rem; color:var(--mid-text); }
+.bt-tl-warn { margin:0.9rem 0; display:grid; gap:0.4rem; }
+.bt-tl-w { padding:0.6rem 0.8rem; border-radius:10px; font-size:0.86rem; background:var(--gold-pale); border:1px solid rgba(201,168,76,0.4); }
+.bt-tl-w.info { background:var(--cerulean-pale); border-color:var(--border); }
+.bt-tl-w.ok { background:var(--moss-pale); border-color:rgba(74,138,106,0.3); }
+.bt-tl-charts { display:grid; grid-template-columns:repeat(auto-fill, minmax(15rem, 1fr)); gap:0.6rem; margin:0.8rem 0; }
+.bt-tl-chart { background:var(--white); border:1px solid var(--border); border-radius:10px; padding:0.5rem 0.6rem; margin:0; }
+.bt-tl-chart figcaption { font-size:0.8rem; font-weight:600; display:flex; justify-content:space-between; }
+.bt-tl-chart figcaption span { font-weight:400; color:var(--mid-text); }
+.bt-tl-chart svg { width:100%; height:auto; display:block; margin-top:0.3rem; }
+.bt-band { fill:rgba(74,138,106,0.16); }
+.bt-line { fill:none; stroke:var(--sapphire); stroke-width:2; }
+html[data-theme="dark"] .bt-line { stroke:#7ec0e8; }
+.bt-dot { fill:var(--sapphire); }
+html[data-theme="dark"] .bt-dot { fill:#7ec0e8; }
+.bt-tl-tablewrap { overflow-x:auto; margin:0.6rem 0; position:relative; max-width:100%; }
+.bt-tl-table td, .bt-tl-table th, .bt-pc-table td, .bt-pc-table th { white-space:nowrap; }
+.bt-bad { color:#b0413e; font-weight:700; }
+html[data-theme="dark"] .bt-bad { color:#f19a8e; }
+.bt-pc-bar { display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; margin-bottom:0.6rem; }
+.bt-pc-msg { font-size:0.82rem; color:var(--mid-text); }
+.bt-pc-picks { font-size:0.86rem; background:var(--white); border:1px solid var(--border); border-radius:10px; padding:0.6rem 0.8rem; }
+.bt-pc-hint { font-size:0.78rem; color:var(--mid-text); margin-top:0.25rem; }
+.bt-pc-thumb { width:56px; height:42px; object-fit:cover; border-radius:6px; display:block; }
+.bt-pc-none, .bt-pc-sci { font-size:0.75rem; color:var(--mid-text); }
+.bt-pc-table td.bt-pc-src { white-space:normal; min-width:12rem; font-size:0.78rem; }
+.bt-pc-table td { vertical-align:middle; }
+.bt-pc-findrow td { white-space:normal !important; }
+.bt-pc-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(11rem, 1fr)); gap:0.6rem; }
+.bt-pc-cand { margin:0; background:var(--white); border:1px solid var(--border); border-radius:10px; padding:0.4rem; font-size:0.72rem; }
+.bt-pc-cand img { width:100%; height:8rem; object-fit:cover; border-radius:6px; display:block; margin-bottom:0.3rem; }
+.bt-pc-cand a { color:var(--link); }
+
+/* The shared kit's tokens, mapped to this guide's palette (both themes follow the guide's own variables) */
+.ew-kit, #bt-print-cert { --white:var(--card); --blue-deep:var(--ink); --border:var(--border); --border-soft:var(--border); --cerulean-pale:var(--fern-pale); --cerulean:var(--fern);
+  --link:var(--fern-dk); --mid-text:var(--ink3); --gold-pale:var(--warn-pale); --moss-pale:var(--ok-pale); --sand:var(--paper2); --sapphire:var(--fern); font-family:var(--f-body); }
+.ew-kit .bt-qz-lname, .ew-kit .bt-qz-prog, .ew-kit .bt-qz-q, .ew-kit .bt-qz-score { font-family:var(--f-head); }
+.ew-kit .bt-qz-diff { font-family:var(--f-body); }
+.ew-kit .bt-qz-opt.right { border-color:var(--ok); background:var(--ok-pale); }
+.ew-kit .bt-qz-opt.wrong { border-color:var(--berry); background:var(--berry-pale); }
+.ew-kit .bt-qz-why.no { background:var(--paper2); }
+</style>
+<script data-file="js/btkit.js">
+// ═════════════════════════════════════════════════════════════════
+// BT KIT (beneathtrees shared tools, Dec 2026): quiz with levels,
+// water test log with trends, Photo check with photo picks, helpers.
+// Ported from The Freshwater Handbook for the generation 1 guides.
+// ES5 and string concatenation only (house rule for these files).
+// Each app passes its own storage key and content; nothing here
+// touches the app's own code.
+// ═════════════════════════════════════════════════════════════════
+var BT = (function () {
+  'use strict';
+  function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function load(key, def) { try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? def : v; } catch (e) { return def; } }
+  function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function download(name, text, type) {
+    try {
+      var b = new Blob([text], { type: type || 'text/plain' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    } catch (e) { /* downloads blocked */ }
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function csvCell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function el(id) { return document.getElementById(id); }
+  // App class names the kit borrows for buttons, tables and form rows (The Shrimp Shelf's by default).
+  var CLS = { btn: 'ss-link-btn', table: 'data-table', prose: 'prose', row: 'tool-row', label: 'tool-label', select: 'tool-select' };
+  function setClasses(o) { for (var k in o) CLS[k] = o[k]; }
+
+  // ── Medals and badges (drawn, no images) ──
+  var MEDAL = { gold: ['#d9a82b', '#8a6410', 'Gold'], silver: ['#b9c2cc', '#6b7680', 'Silver'], bronze: ['#c98a4f', '#7a4b20', 'Bronze'] };
+  function medalSVG(kind, size) {
+    var m = MEDAL[kind]; size = size || 34;
+    if (!m) return '<svg class="bt-medal" width="' + size + '" height="' + size + '" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 4"/></svg>';
+    return '<svg class="bt-medal" width="' + size + '" height="' + size + '" viewBox="0 0 40 40" role="img" aria-label="' + m[2] + ' medal">' +
+      '<path d="M12 2h6l3 9h-6zM28 2h-6l-3 9h6z" fill="' + m[1] + '"/>' +
+      '<circle cx="20" cy="24" r="13" fill="' + m[0] + '" stroke="' + m[1] + '" stroke-width="2"/>' +
+      '<path d="M20 16l2.4 5 5.4.6-4 3.7 1.1 5.3L20 28l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="#fff" fill-opacity=".85"/></svg>';
+  }
+
+  // ═══ QUIZ WITH LEVELS ═══
+  // cfg: { key, app, mount (element id), levels: [{ name, diff, title, qs: [{ q, a, w: [3], why, link }] }],
+  //        link: function (link) -> { href, label, onclick? }, bonusTitle, pass (8), size (10) }
+  function Quiz(cfg) {
+    this.cfg = cfg; cfg.pass = cfg.pass || 8; cfg.size = cfg.size || 10;
+    this.st = load(cfg.key, null) || { levels: {}, run: null, title: '', name: '' };
+    if (!this.st.levels) this.st.levels = {};
+    this.armReset = false;
+  }
+  Quiz.prototype.save = function () { save(this.cfg.key, this.st); };
+  Quiz.prototype.lv = function (i) { return this.st.levels[i] || { best: 0, medal: '', attempts: 0, passed: false }; };
+  Quiz.prototype.unlocked = function (i) { return i === 0 || this.lv(i - 1).passed; };
+  Quiz.prototype.allPassed = function () { for (var i = 0; i < this.cfg.levels.length; i++) if (!this.lv(i).passed) return false; return true; };
+  Quiz.prototype.allGold = function () { for (var i = 0; i < this.cfg.levels.length; i++) if (this.lv(i).medal !== 'gold') return false; return true; };
+  Quiz.prototype.titles = function () {
+    var t = [], self = this;
+    this.cfg.levels.forEach(function (L, i) { if (self.lv(i).passed) t.push(L.title); });
+    if (this.cfg.bonusTitle && this.allGold()) t.push(this.cfg.bonusTitle);
+    return t;
+  };
+  Quiz.prototype.root = function () { return el(this.cfg.mount); };
+  Quiz.prototype.render = function () {
+    var r = this.root(); if (!r) return;
+    if (this.st.run) { this.renderQ(); return; }
+    var self = this, c = this.cfg, html = '';
+    var done = c.levels.filter(function (L, i) { return self.lv(i).passed; }).length;
+    var titles = this.titles();
+    html += '<div class="bt-qz-head"><div><div class="bt-qz-kicker">Your progress</div><div class="bt-qz-prog">' + done + ' of ' + c.levels.length + ' levels passed</div>' +
+      (titles.length ? '<label class="bt-qz-titlepick">Title shown: <select data-bt="title">' + titles.map(function (t) { return '<option' + (t === (self.st.title || titles[titles.length - 1]) ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></label>' : '<div class="bt-qz-note">Pass Level 1 to earn your first title.</div>') +
+      '</div><div class="bt-qz-medals">' + c.levels.map(function (L, i) { return medalSVG(self.lv(i).medal, 30); }).join('') + '</div></div>';
+    html += '<div class="bt-qz-levels">';
+    c.levels.forEach(function (L, i) {
+      var s = self.lv(i), open = self.unlocked(i);
+      html += '<div class="bt-qz-level' + (open ? '' : ' locked') + (s.passed ? ' passed' : '') + '">' +
+        '<div class="bt-qz-lnum">' + (open ? (i + 1) : '🔒') + '</div>' +
+        '<div class="bt-qz-lbody"><div class="bt-qz-lname">Level ' + (i + 1) + ': ' + esc(L.name) + ' <span class="bt-qz-diff">' + esc(L.diff) + '</span></div>' +
+        '<div class="bt-qz-lmeta">' + (s.attempts ? 'Best ' + s.best + ' of ' + c.size + (s.medal ? ', ' + MEDAL[s.medal][2] + ' medal' : '') + ' · ' + s.attempts + ' tr' + (s.attempts === 1 ? 'y' : 'ies') : (open ? L.qs.length + ' questions, ' + c.size + ' per round. Pass with ' + c.pass + '.' : 'Pass Level ' + i + ' to unlock')) +
+        (s.passed ? ' · Title: ' + esc(L.title) : '') + '</div></div>' +
+        medalSVG(s.medal, 30) +
+        (open ? '<button type="button" class="' + CLS.btn + ' bt-btn" data-bt="start" data-i="' + i + '">' + (s.attempts ? 'Play again' : 'Start') + '</button>' : '') +
+        '</div>';
+    });
+    html += '</div>';
+    if (this.allPassed()) {
+      html += '<div class="bt-qz-cert-box"><div class="bt-qz-lname">🎓 All levels passed</div><p>Print your certificate.</p>' +
+        '<label class="bt-qz-name">Name on the certificate <input type="text" data-bt="name" maxlength="60" value="' + esc(this.st.name || '') + '"></label>' +
+        '<button type="button" class="' + CLS.btn + ' bt-btn" data-bt="cert">🖨 Print certificate</button></div>';
+    }
+    html += '<div class="bt-qz-foot"><button type="button" class="bt-btn-plain" data-bt="reset">' + (this.armReset ? 'Tap again to erase all quiz progress' : 'Reset quiz progress') + '</button></div>' +
+      '';
+    r.innerHTML = html;
+    this.bind();
+  };
+  Quiz.prototype.bind = function () {
+    var self = this, r = this.root();
+    r.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-bt]') : null; if (!b || b.tagName === 'SELECT' || b.tagName === 'INPUT') return;
+      var a = b.getAttribute('data-bt');
+      if (a === 'start') self.start(+b.getAttribute('data-i'));
+      else if (a === 'answer') self.answer(+b.getAttribute('data-k'));
+      else if (a === 'next') self.next();
+      else if (a === 'quit') { self.st.run = null; self.save(); self.render(); }
+      else if (a === 'levels') { self.st.run = null; self.save(); self.render(); }
+      else if (a === 'cert') self.cert();
+      else if (a === 'reset') {
+        if (!self.armReset) { self.armReset = true; self.render(); return; }
+        var nm = self.st.name; self.st = { levels: {}, run: null, title: '', name: nm }; self.armReset = false; self.save(); self.render();
+      }
+    };
+    r.onchange = function (e) {
+      var t = e.target; if (!t || !t.getAttribute) return;
+      if (t.getAttribute('data-bt') === 'title') { self.st.title = t.value; self.save(); }
+      if (t.getAttribute('data-bt') === 'name') { self.st.name = t.value; self.save(); }
+    };
+  };
+  Quiz.prototype.start = function (i) {
+    var L = this.cfg.levels[i]; if (!L || !this.unlocked(i)) return;
+    var order = shuffle(L.qs.map(function (q, k) { return k; })).slice(0, this.cfg.size);
+    this.st.run = { level: i, order: order, opts: order.map(function (k) { return shuffle([0, 1, 2, 3]); }), i: 0, score: 0, missed: [], answered: -1 };
+    this.save(); this.renderQ();
+  };
+  Quiz.prototype.cur = function () { var R = this.st.run; return this.cfg.levels[R.level].qs[R.order[R.i]]; };
+  Quiz.prototype.optText = function (q, k) { return k === 0 ? q.a : q.w[k - 1]; };
+  Quiz.prototype.renderQ = function () {
+    var R = this.st.run, r = this.root(); if (!R || !r) return;
+    if (R.i >= R.order.length) { this.finish(); return; }
+    var L = this.cfg.levels[R.level], q = this.cur(), self = this, ans = R.answered;
+    var html = '<div class="bt-qz-top"><span>Level ' + (R.level + 1) + ': ' + esc(L.name) + '</span><span>Question ' + (R.i + 1) + ' of ' + R.order.length + ' · Score ' + R.score + '</span></div>' +
+      '<div class="bt-qz-q" id="' + this.cfg.mount + '-q" tabindex="-1">' + esc(q.q) + '</div><div class="bt-qz-opts">';
+    R.opts[R.i].forEach(function (k) {
+      var cls = 'bt-qz-opt';
+      if (ans >= 0) { if (k === 0) cls += ' right'; else if (k === ans) cls += ' wrong'; }
+      html += '<button type="button" class="' + cls + '" data-bt="answer" data-k="' + k + '"' + (ans >= 0 ? ' disabled' : '') + '>' + esc(self.optText(q, k)) + (ans >= 0 && k === 0 ? ' ✓' : (ans >= 0 && k === ans ? ' ✗' : '')) + '</button>';
+    });
+    html += '</div>';
+    if (ans >= 0) {
+      var lk = q.link && this.cfg.link ? this.cfg.link(q.link) : null;
+      html += '<div class="bt-qz-why ' + (ans === 0 ? 'ok' : 'no') + '" role="status"><strong>' + (ans === 0 ? 'Right.' : 'Not quite.') + '</strong> ' + esc(q.why) +
+        (lk ? ' <a href="' + esc(lk.href) + '"' + (lk.onclick ? ' onclick="' + esc(lk.onclick) + '"' : '') + '>Read more: ' + esc(lk.label) + '</a>' : '') + '</div>' +
+        '<div class="bt-qz-actions"><button type="button" class="' + CLS.btn + ' bt-btn" data-bt="next" id="' + this.cfg.mount + '-next">' + (R.i + 1 < R.order.length ? 'Next question' : 'See my result') + '</button></div>';
+    } else {
+      html += '<div class="bt-qz-actions"><button type="button" class="bt-btn-plain" data-bt="quit">Leave this round</button></div>';
+    }
+    r.innerHTML = html; this.bind();
+    var f = el(this.cfg.mount + (ans >= 0 ? '-next' : '-q')); if (f && f.focus) try { f.focus({ preventScroll: ans < 0 }); } catch (e) { f.focus(); }
+  };
+  Quiz.prototype.answer = function (k) {
+    var R = this.st.run; if (!R || R.answered >= 0) return;
+    R.answered = k;
+    if (k === 0) R.score++; else R.missed.push(R.order[R.i]);
+    this.save(); this.renderQ();
+  };
+  Quiz.prototype.next = function () { var R = this.st.run; if (!R) return; R.i++; R.answered = -1; this.save(); this.renderQ(); };
+  Quiz.prototype.finish = function () {
+    var R = this.st.run, c = this.cfg, L = c.levels[R.level], s = this.lv(R.level);
+    var medal = R.score >= c.size ? 'gold' : R.score >= c.size - 1 ? 'silver' : R.score >= c.pass ? 'bronze' : '';
+    var rank = { '': 0, bronze: 1, silver: 2, gold: 3 };
+    var wasPassed = s.passed;
+    s.attempts = (s.attempts || 0) + 1; s.best = Math.max(s.best || 0, R.score);
+    if (rank[medal] > rank[s.medal || '']) s.medal = medal;
+    if (R.score >= c.pass) s.passed = true;
+    this.st.levels[R.level] = s;
+    if (s.passed && !wasPassed) this.st.title = L.title;
+    var missed = R.missed.map(function (k) { return L.qs[k]; });
+    this.st.run = null; this.save();
+    var next = R.level + 1 < c.levels.length && s.passed;
+    var html = '<div class="bt-qz-result"><div class="bt-qz-big">' + medalSVG(medal, 64) + '</div>' +
+      '<div class="bt-qz-score">' + R.score + ' of ' + R.order.length + '</div>' +
+      '<p>' + (R.score >= c.pass ? (medal === 'gold' ? 'Perfect round! ' : '') + 'Level passed' + (medal ? ' with a ' + MEDAL[medal][2].toLowerCase() + ' medal' : '') + '. Title earned: <strong>' + esc(L.title) + '</strong>.' + (next && !wasPassed ? ' Level ' + (R.level + 2) + ' is now open.' : '') : 'You need ' + c.pass + ' to pass. Read the explanations below and try again.') + '</p>' +
+      (this.allGold() && c.bonusTitle ? '<p>Gold on every level: you are a <strong>' + esc(c.bonusTitle) + '</strong>!</p>' : '') +
+      (missed.length ? '<div class="bt-qz-missed"><div class="bt-qz-lname">Review what you missed</div>' + missed.map(function (q) { return '<div class="bt-qz-miss"><div class="bt-qz-mq">' + esc(q.q) + '</div><div>Answer: <strong>' + esc(q.a) + '</strong>. ' + esc(q.why) + '</div></div>'; }).join('') + '</div>' : '') +
+      '<div class="bt-qz-actions"><button type="button" class="' + CLS.btn + ' bt-btn" data-bt="start" data-i="' + R.level + '">Play this level again</button>' +
+      (next ? '<button type="button" class="' + CLS.btn + ' bt-btn" data-bt="start" data-i="' + (R.level + 1) + '">Go to Level ' + (R.level + 2) + '</button>' : '') +
+      '<button type="button" class="bt-btn-plain" data-bt="levels">All levels</button></div></div>';
+    this.root().innerHTML = html; this.bind();
+  };
+  Quiz.prototype.cert = function () {
+    var c = this.cfg, self = this, box = el('bt-print-cert');
+    if (!box) { box = document.createElement('div'); box.id = 'bt-print-cert'; box.className = 'bt-qz-cert'; document.body.appendChild(box); }
+    var d = new Date();
+    box.innerHTML = '<div class="bt-cert"><div class="bt-cert-app">' + esc(c.app) + '</div><div class="bt-cert-h">Certificate of Achievement</div>' +
+      '<div class="bt-cert-p">This certifies that</div><div class="bt-cert-name">' + esc(this.st.name || 'A dedicated keeper') + '</div>' +
+      '<div class="bt-cert-p">passed every level of the ' + esc(c.app) + ' quiz and holds the title</div>' +
+      '<div class="bt-cert-title">' + esc(this.st.title || this.titles().slice(-1)[0] || '') + '</div>' +
+      '<div class="bt-cert-medals">' + c.levels.map(function (L, i) { return '<div>' + medalSVG(self.lv(i).medal, 44) + '<div class="bt-cert-l">' + esc(L.name) + '</div></div>'; }).join('') + '</div>' +
+      '<div class="bt-cert-p">' + d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) + ' · beneathtrees.org</div></div>';
+    document.body.classList.add('bt-printing-cert');
+    var off = function () { document.body.classList.remove('bt-printing-cert'); window.removeEventListener('afterprint', off); };
+    window.addEventListener('afterprint', off);
+    setTimeout(function () { try { window.print(); } catch (e) { /* print blocked */ } setTimeout(off, 1500); }, 60);
+  };
+
+  // ═══ WATER TEST LOG ═══
+  // cfg: { mount, tanks: function () -> [{ id, name, tests: [] }], save: function (), params: [{ k, label, unit, ok:[lo,hi], ideal:[lo,hi], step }],
+  //        analyze: function (tank, tests) -> [{ level: 'warn'|'info', text }], app, emptyHtml }
+  function TestLog(cfg) { this.cfg = cfg; this.active = null; }
+  TestLog.prototype.tank = function () {
+    var ts = this.cfg.tanks(), self = this, t = null;
+    ts.some(function (x) { if (x.id === self.active) { t = x; return true; } return false; });
+    if (!t) { t = ts[0] || null; this.active = t ? t.id : null; }
+    if (t && !t.tests) t.tests = [];
+    return t;
+  };
+  TestLog.prototype.render = function () {
+    var r = el(this.cfg.mount); if (!r) return;
+    var c = this.cfg, ts = c.tanks(), t = this.tank(), self = this;
+    if (!t) { r.innerHTML = c.emptyHtml; this.bind(); return; }
+    var tests = t.tests.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var html = '<div class="' + CLS.row + ' bt-tl-pick"><label class="' + CLS.label + '" for="' + c.mount + '-tank">Tank</label><select class="' + CLS.select + '" id="' + c.mount + '-tank" data-bt="tank">' +
+      ts.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === t.id ? ' selected' : '') + '>' + esc(x.name || 'Tank') + '</option>'; }).join('') + '</select></div>';
+    html += '<form class="bt-tl-form" data-bt="form"><div class="bt-tl-grid"><label>Date <input type="date" name="date" value="' + today() + '" required></label>' +
+      c.params.map(function (p) { return '<label>' + esc(p.label) + (p.unit ? ' <span class="bt-unit">' + esc(p.unit) + '</span>' : '') + ' <input type="number" name="' + p.k + '" step="' + (p.step || 'any') + '" min="0" inputmode="decimal"></label>'; }).join('') +
+      '<label class="bt-tl-wide">Note <input type="text" name="note" maxlength="140" placeholder="Water change, new shrimp, dosed minerals..."></label></div>' +
+      '<button type="submit" class="' + CLS.btn + ' bt-btn">Save test</button> <span class="bt-tl-msg" role="status"></span></form>';
+    var warns = c.analyze(t, tests);
+    if (tests.length) {
+      html += '<div class="bt-tl-warn">' + (warns.length ? warns.map(function (w) { return '<div class="bt-tl-w ' + (w.level || 'warn') + '">' + (w.level === 'info' ? 'ℹ️ ' : '⚠️ ') + esc(w.text) + '</div>'; }).join('') : '<div class="bt-tl-w ok">✓ No warnings from your recent tests.</div>') + '</div>';
+      html += '<div class="bt-tl-charts">' + c.params.map(function (p) { return self.chart(p, tests); }).join('') + '</div>';
+      html += '<div class="bt-tl-tablewrap"><table class="' + CLS.table + ' bt-tl-table"><thead><tr><th>Date</th>' + c.params.map(function (p) { return '<th>' + esc(p.label) + '</th>'; }).join('') + '<th>Note</th><th><span class="bt-sr">Delete</span></th></tr></thead><tbody>' +
+        tests.slice().reverse().map(function (x) {
+          return '<tr><td>' + esc(x.date) + '</td>' + c.params.map(function (p) { var v = x[p.k]; var bad = v != null && v !== '' && p.ok && (v < p.ok[0] || v > p.ok[1]); return '<td' + (bad ? ' class="bt-bad"' : '') + '>' + (v == null || v === '' ? '–' : esc(v)) + '</td>'; }).join('') +
+            '<td>' + esc(x.note || '') + '</td><td><button type="button" class="bt-btn-plain" data-bt="del" data-id="' + esc(x.id) + '" aria-label="Delete the test from ' + esc(x.date) + '">✕</button></td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<button type="button" class="bt-btn-plain" data-bt="csv">⬇ Download tests (CSV)</button>';
+    } else html += '<p class="' + CLS.prose + '">No tests logged for this tank yet. Your first saved test appears here, with charts once there are two or more.</p>';
+    r.innerHTML = html; this.bind();
+  };
+  TestLog.prototype.chart = function (p, tests) {
+    var pts = tests.filter(function (x) { return x[p.k] != null && x[p.k] !== ''; });
+    if (pts.length < 2) return '';
+    var W = 260, H = 86, pad = 6, vals = pts.map(function (x) { return +x[p.k]; });
+    var lo = Math.min.apply(null, vals.concat(p.ok ? [p.ok[0]] : [])), hi = Math.max.apply(null, vals.concat(p.ok ? [p.ok[1]] : []));
+    if (hi === lo) { hi += 1; lo -= 1; }
+    var span = hi - lo; lo -= span * 0.1; hi += span * 0.1;
+    var t0 = Date.parse(pts[0].date), t1 = Date.parse(pts[pts.length - 1].date); if (t1 === t0) t1 = t0 + 864e5;
+    function X(d) { return pad + (Date.parse(d) - t0) / (t1 - t0) * (W - 2 * pad); }
+    function Y(v) { return H - pad - (v - lo) / (hi - lo) * (H - 2 * pad); }
+    var band = p.ideal ? '<rect x="0" y="' + Y(p.ideal[1]).toFixed(1) + '" width="' + W + '" height="' + Math.max(1, Y(p.ideal[0]) - Y(p.ideal[1])).toFixed(1) + '" class="bt-band"/>' : '';
+    var line = pts.map(function (x, i) { return (i ? 'L' : 'M') + X(x.date).toFixed(1) + ' ' + Y(+x[p.k]).toFixed(1); }).join(' ');
+    var last = pts[pts.length - 1];
+    return '<figure class="bt-tl-chart"><figcaption>' + esc(p.label) + ' <span>latest ' + esc(last[p.k]) + (p.unit ? ' ' + esc(p.unit) : '') + '</span></figcaption>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(p.label) + ' over ' + pts.length + ' tests, latest ' + esc(last[p.k]) + '">' + band +
+      '<path d="' + line + '" class="bt-line"/>' + pts.map(function (x) { return '<circle cx="' + X(x.date).toFixed(1) + '" cy="' + Y(+x[p.k]).toFixed(1) + '" r="2.6" class="bt-dot"/>'; }).join('') + '</svg></figure>';
+  };
+  TestLog.prototype.bind = function () {
+    var self = this, r = el(this.cfg.mount); if (!r) return;
+    r.onchange = function (e) { if (e.target.getAttribute && e.target.getAttribute('data-bt') === 'tank') { self.active = e.target.value; self.render(); } };
+    r.onsubmit = function (e) {
+      e.preventDefault(); var t = self.tank(); if (!t) return;
+      var f = e.target, rec = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), date: f.date.value || today(), note: f.note.value.trim() }, any = false;
+      self.cfg.params.forEach(function (p) { var v = f[p.k].value; if (v !== '') { rec[p.k] = Math.round(parseFloat(v) * 100) / 100; any = true; } });
+      if (!any) { var m = r.querySelector('.bt-tl-msg'); if (m) m.textContent = 'Enter at least one reading.'; return; }
+      t.tests.push(rec); self.cfg.save(); self.render();
+      var m2 = r.querySelector('.bt-tl-msg'); if (m2) m2.textContent = 'Saved.';
+    };
+    r.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-bt]') : null; if (!b) return;
+      var a = b.getAttribute('data-bt'), t = self.tank(); if (!t) return;
+      if (a === 'del') { t.tests = t.tests.filter(function (x) { return x.id !== b.getAttribute('data-id'); }); self.cfg.save(); self.render(); }
+      if (a === 'csv') {
+        var cols = ['date'].concat(self.cfg.params.map(function (p) { return p.k; })).concat(['note']);
+        var rows = [cols.join(',')].concat(t.tests.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (x) { return cols.map(function (k) { return csvCell(x[k]); }).join(','); }));
+        download((self.cfg.app || 'tests') + '-' + (t.name || 'tank').replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '-tests-' + today() + '.csv', rows.join('\n'), 'text/csv');
+      }
+    };
+  };
+  // Least-squares slope per day over tests that have this value, within the last `days`.
+  function slope(tests, k, days) {
+    var end = tests.length ? Date.parse(tests[tests.length - 1].date) : 0;
+    var pts = tests.filter(function (x) { return x[k] != null && x[k] !== '' && end - Date.parse(x.date) <= days * 864e5; });
+    if (pts.length < 3) return null;
+    var xs = pts.map(function (x) { return Date.parse(x.date) / 864e5; }), ys = pts.map(function (x) { return +x[k]; });
+    var n = xs.length, mx = xs.reduce(function (a, b) { return a + b; }, 0) / n, my = ys.reduce(function (a, b) { return a + b; }, 0) / n, num = 0, den = 0;
+    for (var i = 0; i < n; i++) { num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) * (xs[i] - mx); }
+    return den ? num / den : null;
+  }
+  function lastOf(tests, k) { for (var i = tests.length - 1; i >= 0; i--) if (tests[i][k] != null && tests[i][k] !== '') return tests[i]; return null; }
+
+  // ═══ PHOTO CHECK AND PHOTO PICKS ═══
+  // cfg: { mount, app, picksKey, items: function () -> [{ id, name, sci, kind }],
+  //        lookup: function (item) -> Promise({ status: 'ok'|'missing', source, page, image, credit, note }),
+  //        onPick: function (id, pick|null) }
+  var LIC_OK = /^(cc[ -]?by|cc[ -]?by[ -]?sa|cc0|public domain|pd)/i;
+  function stripHtml(s) { var d = document.createElement('div'); d.innerHTML = s || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function PhotoCheck(cfg) { this.cfg = cfg; this.rows = []; this.running = false; this.found = {}; }
+  PhotoCheck.prototype.picks = function () { return load(this.cfg.picksKey, {}); };
+  PhotoCheck.prototype.render = function () {
+    var r = el(this.cfg.mount); if (!r) return;
+    var c = this.cfg, picks = this.picks(), np = Object.keys(picks).length, self = this, items = c.items();
+    var html = '<div class="bt-pc-bar"><button type="button" class="' + CLS.btn + ' bt-btn" data-bt="run"' + (this.running ? ' disabled' : '') + '>' + (this.running ? 'Checking…' : '🔎 Run Photo check (' + items.length + ' photos)') + '</button>' +
+      (this.rows.length ? ' <button type="button" class="bt-btn-plain" data-bt="csv">⬇ Download CSV</button>' : '') +
+      ' <span class="bt-pc-msg" role="status">' + (this.msg || '') + '</span></div>';
+    html += '<div class="bt-pc-picks">Your photo picks in this browser: <strong>' + np + '</strong>' +
+      (np ? ' <button type="button" class="bt-btn-plain" data-bt="export">⬇ Export picks (JSON)</button> <button type="button" class="bt-btn-plain" data-bt="clear">Clear picks</button>' : '') +
+      '<div class="bt-pc-hint">Send the exported file in a chat to have your picks built into the guide for every visitor.</div></div>';
+    var list = this.rows.length ? this.rows : items.map(function (it) { return { item: it, status: picks[it.id] ? 'pick' : '', source: picks[it.id] ? 'Your pick' : '' }; });
+    html += '<div class="bt-tl-tablewrap"><table class="' + CLS.table + ' bt-pc-table"><thead><tr><th>Photo</th><th>Name</th><th>Status</th><th>Source</th><th><span class="bt-sr">Find</span></th></tr></thead><tbody>' +
+      list.map(function (row) {
+        var it = row.item, pk = picks[it.id];
+        var img = pk ? pk.src : row.image;
+        return '<tr data-id="' + esc(it.id) + '"><td>' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" class="bt-pc-thumb">' : '<span class="bt-pc-none">none</span>') + '</td>' +
+          '<td><strong>' + esc(it.name) + '</strong><div class="bt-pc-sci">' + esc(it.sci || '') + '</div></td>' +
+          '<td>' + (pk ? '⭐ Your pick' : row.status === 'ok' ? '✓ ok' : row.status === 'missing' ? '✖ missing' : row.status === 'error' ? 'could not check' : '–') + '</td>' +
+          '<td class="bt-pc-src">' + esc(pk ? pk.credit : (row.source || '')) + (row.note ? '<div class="bt-pc-sci">' + esc(row.note) + '</div>' : '') + '</td>' +
+          '<td><button type="button" class="bt-btn-plain" data-bt="find" data-id="' + esc(it.id) + '">Find photos</button></td></tr>' +
+          (self.findOpen === it.id ? '<tr class="bt-pc-findrow"><td colspan="5"><div class="bt-pc-find" id="' + c.mount + '-find">' + (self.findHtml || 'Searching…') + '</div></td></tr>' : '');
+      }).join('') + '</tbody></table></div>';
+    r.innerHTML = html; this.bind();
+  };
+  PhotoCheck.prototype.bind = function () {
+    var self = this, r = el(this.cfg.mount);
+    r.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-bt]') : null; if (!b) return;
+      var a = b.getAttribute('data-bt');
+      if (a === 'run') self.run();
+      else if (a === 'csv') self.csv();
+      else if (a === 'export') download(self.cfg.app + '-photo-picks-' + today() + '.json', JSON.stringify({ app: self.cfg.app, kind: 'photo-picks', version: self.cfg.version || '', date: today(), picks: self.picks() }, null, 2), 'application/json');
+      else if (a === 'clear') { var p = self.picks(); save(self.cfg.picksKey, {}); Object.keys(p).forEach(function (id) { self.cfg.onPick(id, null); }); self.render(); }
+      else if (a === 'find') { var id = b.getAttribute('data-id'); if (self.findOpen === id) { self.findOpen = null; self.render(); } else self.find(id); }
+      else if (a === 'use') {
+        var it = self.found[b.getAttribute('data-k')]; if (!it) return;
+        var picks = self.picks(); picks[self.findOpen] = it; save(self.cfg.picksKey, picks); self.cfg.onPick(self.findOpen, it);
+        self.findOpen = null; self.msg = 'Pick saved for this browser. Reload the page if the card does not update.'; self.render();
+      }
+      else if (a === 'unpick') { var p2 = self.picks(); delete p2[self.findOpen]; save(self.cfg.picksKey, p2); self.cfg.onPick(self.findOpen, null); self.findOpen = null; self.render(); }
+    };
+  };
+  PhotoCheck.prototype.run = function () {
+    var self = this, items = this.cfg.items(), i = 0, out = [];
+    this.running = true; this.rows = []; this.msg = '0 of ' + items.length; this.render();
+    function nextOne() {
+      if (i >= items.length) { self.running = false; self.rows = out; var ok = out.filter(function (x) { return x.status === 'ok'; }).length; self.msg = 'Done: ' + ok + ' of ' + out.length + ' have a photo.'; self.render(); return; }
+      var it = items[i++];
+      Promise.resolve().then(function () { return self.cfg.lookup(it); }).then(function (res) { res = res || { status: 'missing' }; res.item = it; out.push(res); }, function () { out.push({ item: it, status: 'error' }); })
+        .then(function () { self.msg = i + ' of ' + items.length; var m = el(self.cfg.mount) && el(self.cfg.mount).querySelector('.bt-pc-msg'); if (m) m.textContent = self.msg; setTimeout(nextOne, 120); });
+    }
+    nextOne();
+  };
+  PhotoCheck.prototype.csv = function () {
+    var picks = this.picks(), cols = ['id', 'name', 'sci', 'kind', 'status', 'source', 'page', 'image', 'credit', 'note'];
+    var rows = [cols.join(',')].concat(this.rows.map(function (r) {
+      var pk = picks[r.item.id];
+      var v = { id: r.item.id, name: r.item.name, sci: r.item.sci, kind: r.item.kind, status: pk ? 'pick' : r.status, source: pk ? 'Your pick' : r.source, page: pk ? pk.page : r.page, image: pk ? pk.src : r.image, credit: pk ? pk.credit : r.credit, note: r.note || '' };
+      return cols.map(function (k) { return csvCell(v[k]); }).join(',');
+    }));
+    download(this.cfg.app + '-photo-check-' + today() + '.csv', rows.join('\n'), 'text/csv');
+  };
+  PhotoCheck.prototype.find = function (id) {
+    var self = this, it = null;
+    this.cfg.items().some(function (x) { if (x.id === id) { it = x; return true; } return false; });
+    if (!it) return;
+    this.findOpen = id; this.findHtml = 'Searching Wikimedia Commons and Openverse for freely licensed photos…'; this.found = {}; this.render();
+    var q = it.sci || it.name;
+    var commons = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=480';
+    var ov = 'https://api.openverse.org/v1/images/?page_size=12&license=by,by-sa,cc0,pdm&q=' + encodeURIComponent(q);
+    function get(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+    var res = [];
+    Promise.all([
+      get(commons).then(function (j) {
+        var pages = j && j.query && j.query.pages ? Object.keys(j.query.pages).map(function (k) { return j.query.pages[k]; }) : [];
+        pages.forEach(function (p) {
+          var ii = p.imageinfo && p.imageinfo[0]; if (!ii) return; var md = ii.extmetadata || {};
+          var lic = md.LicenseShortName ? md.LicenseShortName.value : ''; if (!LIC_OK.test(lic)) return;
+          var who = stripHtml(md.Artist ? md.Artist.value : '') || 'Unknown author';
+          res.push({ src: ii.thumburl || ii.url, page: ii.descriptionurl, credit: who + ', ' + lic + ', via Wikimedia Commons', title: p.title.replace(/^File:/, ''), from: 'Wikimedia Commons' });
+        });
+      }).catch(function () { /* Commons unreachable */ }),
+      get(ov).then(function (j) {
+        (j && j.results || []).forEach(function (x) {
+          var lic = (x.license === 'cc0' ? 'CC0' : x.license === 'pdm' ? 'Public domain' : 'CC ' + String(x.license || '').toUpperCase() + (x.license_version ? ' ' + x.license_version : ''));
+          res.push({ src: x.thumbnail || x.url, page: x.foreign_landing_url || x.url, credit: (x.creator || 'Unknown author') + ', ' + lic + ', via ' + (x.source || x.provider || 'Openverse'), title: x.title || '', from: 'Openverse: ' + (x.source || x.provider || '') });
+        });
+      }).catch(function () { /* Openverse unreachable */ })
+    ]).then(function () {
+      self.found = {};
+      res.forEach(function (x, k) { self.found[k] = x; });
+      var pk = self.picks()[id];
+      self.findHtml = (res.length ? '<div class="bt-pc-grid">' + res.map(function (x, k) {
+        return '<figure class="bt-pc-cand"><img src="' + esc(x.src) + '" alt="' + esc(x.title) + '" loading="lazy"><figcaption>' + esc(x.credit) + ' · <a href="' + esc(x.page) + '" target="_blank" rel="noopener">source ↗</a></figcaption>' +
+          '<button type="button" class="' + CLS.btn + ' bt-btn" data-bt="use" data-k="' + k + '">Use this photo</button></figure>';
+      }).join('') + '</div>' : '<p>No freely licensed photos found (or the photo services could not be reached).</p>') +
+        (pk ? '<button type="button" class="bt-btn-plain" data-bt="unpick">Remove my pick for this one</button>' : '');
+      self.render();
+    });
+  };
+
+  return { setClasses: setClasses, esc: esc, load: load, save: save, today: today, download: download, shuffle: shuffle, medalSVG: medalSVG,
+    Quiz: Quiz, TestLog: TestLog, PhotoCheck: PhotoCheck, slope: slope, lastOf: lastOf };
+})();
+</script>
+<script data-file="js/quiz.js">
+// Quiz levels (v1.1): 4 levels built on the shared BT kit (js/btkit.js). Every answer comes from this guide's own sourced pages.
+const EW_QUIZ_KEY = 'ew.quizlevels.v1';
+const EW_LEVELS = [
+  { name: 'First Steps', diff: 'Beginner', title: 'Trail Taster', qs: [
+    { q: 'What is the safety test before you harvest wild onion?', a: 'It must smell clearly of onion', w: ['It must have white flowers', 'It must grow in shade', 'It must have flat leaves'], why: 'Star of Bethlehem and death camas look similar but have no onion smell.', link: 'wild-onion' },
+    { q: 'When is pawpaw fruit ripe?', a: 'September and October', w: ['March and April', 'June', 'December'], why: 'The custardy pulp is eaten raw or used like banana in baking.', link: 'pawpaw' },
+    { q: 'When is sugar maple sap collected for syrup?', a: 'Late winter (January and February)', w: ['Midsummer', 'Early fall', 'Only in May'], why: 'The sap is boiled down into syrup.', link: 'sugar-maple' },
+    { q: 'How can you tell a black raspberry from a blackberry when you pick it?', a: 'A black raspberry comes off as a hollow cap', w: ['A black raspberry is always larger', 'A blackberry has no seeds', 'A black raspberry grows on the ground only'], why: 'A blackberry keeps its solid core when picked.', link: 'black-raspberry' },
+    { q: 'How does poison ivy harm berry pickers?', a: 'By touching it', w: ['Only if you eat its berries', 'Only in winter', 'Only through its flowers'], why: 'It grows in the same thickets as blackberries and raspberries, so watch where you reach.', link: 'poison-ivy' },
+    { q: 'Which garlic mustard leaves does the guide say to pick?', a: 'Leaves of young first-year plants', w: ['Old leaves in late fall', 'Only the roots', 'Seed pods in winter'], why: 'They are picked from March to May.', link: 'garlic-mustard' },
+    { q: 'Mock (Indian) strawberry differs from wild strawberry by having...', a: 'Yellow flowers and dry, tasteless fruit', w: ['White flowers and sweet fruit', 'Thorny stems', 'Blue berries'], why: 'Wild strawberry has white flowers.', link: 'wild-strawberry' },
+    { q: 'How many mushrooms in this guide are rated Beginner?', a: 'None', w: ['All of them', 'Only the morels', 'Only the puffballs'], why: 'The guide never rates a mushroom Beginner: every mushroom needs extra care.', link: 'morels' },
+    { q: 'Which part of black walnut do you eat?', a: 'The nutmeat', w: ['The green husk', 'The leaves', 'The bark'], why: 'The nuts are gathered in September and October.', link: 'black-walnut' },
+    { q: 'Wood nettle is picked as...', a: 'Young shoots under 8 inches tall', w: ['Ripe berries in fall', 'Roots in winter', 'Flowers in summer'], why: 'The shoots are picked in April and May.', link: 'wood-nettle' },
+    { q: 'When are Jerusalem artichoke tubers dug?', a: 'October and November', w: ['April', 'June and July', 'Only in February'], why: 'Its yellow ray flowers come earlier, in late summer and fall.', link: 'jerusalem-artichoke' },
+    { q: 'Which cattail part is harvested in winter?', a: 'The rhizomes', w: ['The green flower spike', 'The pollen', 'The young shoots'], why: 'Rhizomes are dug from December to March; shoots, spikes and pollen come in late spring and summer.', link: 'cattail' }
+  ] },
+  { name: 'Look-alikes', diff: 'Intermediate', title: 'Careful Picker', qs: [
+    { q: 'You break a stem of what you think is purslane and it bleeds milky sap. It is probably...', a: 'Prostrate spurge', w: ['Purslane', 'Chickweed', 'Wood sorrel'], why: 'Spurge often grows right beside purslane; purslane has thick, fleshy stems.', link: 'purslane' },
+    { q: 'Lily of the valley and false hellebore can be mistaken for ramps. What do they lack?', a: 'An onion smell', w: ['Green leaves', 'Roots', 'Flowers'], why: 'Both are deadly. Smell every leaf you pick.', link: 'ramps' },
+    { q: 'Moonseed berries look like wild grapes. What is inside a moonseed berry?', a: 'One flat, crescent-shaped seed', w: ['Several round seeds', 'No seed at all', 'A hollow core'], why: 'Cut a berry open before eating.', link: 'moonseed' },
+    { q: 'Virginia creeper is told from wild grape by...', a: 'Leaves with 5 leaflets and tendrils that end in sucker disks', w: ['Its larger grapes', 'Its yellow flowers', 'Its thorny stems'], why: 'Grape leaves are simple.', link: 'virginia-creeper' },
+    { q: 'Which feature belongs to elderberry and not to water hemlock?', a: 'A woody shrub with opposite leaves', w: ['A hollow, purple-streaked stem', 'Seeds instead of berries', 'Alternate leaves'], why: 'Water hemlock is a soft, herbaceous plant.', link: 'elderberry' },
+    { q: 'Pokeweed berries hang...', a: 'In long, drooping strings', w: ['In flat-topped clusters', 'Singly under the leaves', 'In upright cones'], why: 'Elderberry has flat-topped berry clusters and compound leaves.', link: 'pokeweed' },
+    { q: 'Poison sumac differs from the edible sumacs by having...', a: 'White berries and smooth-edged leaflets, in swamps and bogs', w: ['Red, velvety, upright berry clusters', 'Toothed leaflets', 'A winged leaf stem'], why: 'Edible sumacs have red, upright, velvety berry clusters.', link: 'poison-sumac' },
+    { q: 'Which describes the jack-o’-lantern and not the chanterelle?', a: 'True, sharp-edged gills, in clusters on stumps or buried wood', w: ['Blunt, forked ridges', 'Growing singly from the ground', 'A smooth underside'], why: 'Chanterelles grow from the ground and have smooth undersides or blunt ridges.', link: 'jack-o-lantern' },
+    { q: 'You cut a young puffball in half and see the outline of a cap and gills. What should you do?', a: 'Throw it out: it may be a destroying angel', w: ['Cook it well', 'Wait a day and cut again', 'Peel it and eat the center'], why: 'A true puffball is pure white inside.', link: 'giant-puffball' },
+    { q: 'Death camas flowers grow...', a: 'In a spike up the stalk', w: ['In a dome at the top', 'Singly on the ground', 'Under the leaves'], why: 'Wild onion flowers form a dome. Harvest only plants that smell of onion.', link: 'death-camas' },
+    { q: 'Yellow flag iris can be mistaken for cattail. How do you tell it?', a: 'Flat, sword-shaped leaves and showy yellow flowers', w: ['A brown, cylindrical spike', 'Fuzzy white seeds', 'Round, hollow stems'], why: 'Cattails are known by their brown, cylindrical spike.', link: 'yellow-flag-iris' },
+    { q: 'Black locust differs from honey locust by having...', a: 'Only a pair of small spines where each leaf attaches, and short, flat pods', w: ['Long branched thorns', 'Long, twisting dark pods', '15 to 30 leaflets'], why: 'Black locust is toxic; honey locust has long thorns and long, twisting pods.', link: 'black-locust' },
+    { q: 'Buckeyes can be mistaken for chinkapins and chestnuts. What do buckeye leaves look like?', a: 'Palm-shaped and compound, set opposite on the twig', w: ['Simple and toothed, set alternately', 'Needle-like', 'Heart-shaped and untoothed'], why: 'Chinkapins and chestnuts have simple, toothed leaves set alternately.', link: 'ohio-buckeye' }
+  ] },
+  { name: 'Seasons and Kitchen', diff: 'Advanced', title: 'Seasoned Forager', qs: [
+    { q: 'How are elderberry berries eaten?', a: 'Ripe and cooked', w: ['Green and raw', 'Raw by the handful', 'Dried on the stems'], why: 'The guide lists the berries as ripe berries, cooked.', link: 'elderberry' },
+    { q: 'Which mayapple part does the guide list as edible?', a: 'Fully ripe fruit only', w: ['The young leaves', 'The roots', 'Green fruit'], why: 'Only the fully ripe fruit is listed.', link: 'mayapple' },
+    { q: 'How are fiddleheads eaten?', a: 'Boiled or steamed', w: ['Raw in salads', 'Dried and smoked', 'Pickled without cooking'], why: 'Check for the smooth stem with a U-shaped groove and papery brown scales.', link: 'fiddleheads' },
+    { q: 'When do morels come up?', a: 'Spring (March to May)', w: ['Midsummer', 'Late fall', 'Winter'], why: 'They are eaten whole, cooked.', link: 'morels' },
+    { q: 'When does hen of the woods fruit?', a: 'Fall (September to November)', w: ['Spring', 'Midsummer only', 'Winter'], why: 'Take fresh, tender caps.', link: 'hen-of-the-woods' },
+    { q: 'When is wild rice harvested?', a: 'August', w: ['April', 'June', 'November'], why: 'The grains ripen in late summer.', link: 'wild-rice' },
+    { q: 'Groundnut tubers are dug...', a: 'From November to March, and eaten cooked', w: ['In May and eaten raw', 'Only in July', 'Never; only the flowers are eaten'], why: 'The pods and seeds come earlier, from July to September.', link: 'groundnut' },
+    { q: 'For the NCHFP berry jam, how much headspace do you leave in each jar?', a: '¼ inch', w: ['2 inches', 'None', 'Half the jar'], why: 'Then process the jars in a boiling-water canner.', link: 'black-raspberry' },
+    { q: 'How are jams stored at room temperature now sealed?', a: 'Processed in sterile jars in a water-bath canner', w: ['Topped with paraffin wax', 'Sealed with plastic wrap', 'Left open in the pantry'], why: 'Paraffin seals are no longer recommended.', link: 'highbush-cranberry' },
+    { q: 'For wild grape jelly, how long do you cook the fruit?', a: '10 minutes or less, with just enough water to keep it from scorching', w: ['2 hours', 'Overnight', 'Until it turns brown'], why: 'Then strain the juice through a jelly bag.', link: 'wild-grapes' },
+    { q: 'When are beechnuts ripe?', a: 'September and October', w: ['May', 'July', 'January'], why: 'They are found inside the prickly husk.', link: 'beech' },
+    { q: 'For the NCHFP blueberry jam, when do you add the sugar?', a: 'After the fruit and pectin reach a full rolling boil', w: ['Before crushing the berries', 'After the jars are sealed', 'Never; it uses no sugar'], why: 'Return it to a full rolling boil and boil hard 1 minute.', link: 'blueberry' }
+  ] },
+  { name: 'Know These First', diff: 'Expert', title: 'Hemlock Spotter', qs: [
+    { q: 'Smooth, purple-spotted stems, often with a white waxy coating, belong to...', a: 'Poison hemlock', w: ['Wild carrot', 'Elderberry', 'Wild bergamot'], why: 'Poison hemlock is one of the most poisonous plants in North America.', link: 'poison-hemlock' },
+    { q: 'Which edible in this guide is rated Expert because two deadly plants look like it?', a: 'Wild carrot', w: ['Dandelion', 'Blackberry', 'Red clover'], why: 'Poison hemlock and water hemlock both look like it.', link: 'wild-carrot' },
+    { q: 'Water hemlock grows...', a: 'In wet places, to about 6 feet', w: ['Only on dry rock', 'Only indoors', 'Only in deserts'], why: 'Its stems are streaked purple and its leaflets are large and toothed.', link: 'water-hemlock' },
+    { q: 'Does cooking make false morels safe?', a: 'No: cooking does not reliably make them safe', w: ['Yes, always', 'Yes, if boiled twice', 'Yes, if dried first'], why: 'Some have killed people.', link: 'false-morels' },
+    { q: 'In 2020, a French family was badly poisoned after cooking jimsonweed leaves. What did they think the leaves were?', a: 'New Zealand spinach from their vegetable patch', w: ['Wild grape leaves', 'Basswood leaves', 'Violet leaves'], why: 'Jimsonweed can turn up in gardens as well as the wild.', link: 'jimsonweed' },
+    { q: 'Why should you never eat bracken fiddleheads?', a: 'Bracken is carcinogenic', w: ['They taste bitter but are safe', 'They are protected by law', 'They spoil too fast'], why: 'Nearly all ferns make fiddleheads, but not all are edible.', link: 'fiddleheads' },
+    { q: 'How do you tell young poison ivy from wild strawberry?', a: 'Poison ivy’s middle leaflet has a longer stalk', w: ['Poison ivy has 5 leaflets', 'Strawberry leaflets have long stalks', 'Poison ivy has white flowers like strawberry'], why: 'All 3 wild strawberry leaflets have no stalks.', link: 'poison-ivy' },
+    { q: 'Box elder can look like poison ivy. How are box elder leaves set on the twig?', a: 'Opposite', w: ['Alternate', 'In whorls of 5', 'Only at the tips'], why: 'Poison ivy’s leaves are alternate.', link: 'poison-ivy' },
+    { q: 'Lily of the valley is rated...', a: 'Deadly', w: ['Irritant', 'Edible when cooked', 'Unrated'], why: 'It grows in the same woods as ramps.', link: 'lily-of-the-valley' },
+    { q: 'You find nuts under a tree you did not plant. What does University of Illinois Extension say?', a: 'They are most likely horse chestnut or buckeye; have the tree identified', w: ['They are always chestnuts', 'Roast them to remove any toxin', 'Any nut in a spiny husk is safe'], why: 'Buckeye and horse chestnut nuts are toxic.', link: 'ohio-buckeye' },
+    { q: 'A verpa’s cap is...', a: 'Free from the stem all the way down, like a thimble', w: ['Joined to the stem along its whole length', 'Filled with white flesh', 'Hidden under the soil'], why: 'Michigan DNR says to treat false morels, including verpas, as poisonous.', link: 'morels' },
+    { q: 'Which plants in this guide can make you sick by touch alone?', a: 'Poison ivy and poison sumac', w: ['Wild carrot and dandelion', 'Blueberry and huckleberry', 'Cattail and arrowhead'], why: 'Both are rated irritant.', link: 'poison-sumac' }
+  ] }
+];
+let ewQuiz = null;
+function ewQuizLink(id) {
+  if (DZ(id)) return { href: '#/danger/' + id, label: DZ(id).name };
+  if (SP(id)) return { href: '#/species/' + id, label: SP(id).name };
+  return null;
+}
+function renderQuiz(m) {
+  m.innerHTML = `<div class="view"><h1>🏅 Quiz levels</h1><p class="ew-lead">Four levels, from first steps to the plants to know first. Ten questions a round; pass with 8 to unlock the next level. Silver for 9, gold for 10. Your progress stays in this browser.</p>
+  <div id="ewQuiz" class="ew-kit"></div></div>`;
+  if (!ewQuiz) {
+    BT.setClasses({ btn: 'btn btn-s', table: 'ew-kit-table', prose: 'ew-kit-prose', row: 'ew-kit-row', label: 'ew-kit-label', select: 'ew-kit-select' });
+    ewQuiz = new BT.Quiz({ key: EW_QUIZ_KEY, app: 'Edible Wild Plants', mount: 'ewQuiz', levels: EW_LEVELS, link: ewQuizLink, bonusTitle: 'Keeper of the Wild Table', pass: 8, size: 10 });
+  }
+  ewQuiz.render();
+}
 </script>
 <script data-file="js/finds.js">
 // ── My finds: a private log saved in this browser. Storage 'ew.finds.v1' = {finds:[{id, sp, other, date, place, notes, checks:{...}, ate, added}]} ──
